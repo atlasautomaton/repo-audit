@@ -1,0 +1,25 @@
+# Outil d'audit de dépôt (lecture seule)
+
+Prototype d'Atlas. Il analyse un dépôt git **local** sans le modifier et produit un rapport Markdown.
+
+## Utilisation
+```
+python3 audit_full.py <chemin-du-dépôt> [nb_commits] > rapport.md
+python3 test_audit.py          # tests de non-régression
+```
+Sans dépendance externe, sauf `git` et, si le dépôt a un `package-lock.json`, `npm`.
+
+## Ce qu'il vérifie
+- **Hygiène** : README, licence, tests, CI, .gitignore.
+- **Dépendances** : manifestes détectés, `npm audit` si lockfile.
+- **Secrets** : clés AWS, tokens GitHub et Slack, clés PEM, clés hex, affectations `password/secret/token`, dans le code actuel **et dans l'historique git**.
+
+## Garanties
+- Lecture seule. Les **valeurs** des secrets ne sont jamais écrites dans le rapport.
+- Les correspondances dans les tests, docs, README, benchmarks et tutoriels sont séparées en « faible confiance ».
+
+## Limites connues
+- Détection par motifs : faux négatifs possibles (secrets encodés, formats rares) et faux positifs possibles.
+- Pas d'analyse de vulnérabilités hors `npm audit`.
+- Validé sur 11 dépôts publics et sur un dépôt de test aux secrets factices, pas sur un jeu de données externe avec de vrais secrets.
+- Les alertes sont à vérifier à la main. Un secret exposé doit être **révoqué**, pas seulement supprimé.
