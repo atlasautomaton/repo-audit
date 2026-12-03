@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """Interface en ligne de commande. Code de sortie : 0 = rien en production, 2 = secrets potentiels en production.
 Usage : cli.py <repo> [--json] [--commits N]"""
-import argparse, json, os, sys
+import argparse, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import audit, history, extras
 
 def main():
     ap = argparse.ArgumentParser(description="Audit de dépôt en lecture seule")
     ap.add_argument('repo'); ap.add_argument('--json', action='store_true'); ap.add_argument('--commits', type=int, default=200)
+    ap.add_argument('--ignore', action='append', default=[], help='regex de chemins à ignorer (répétable)')
     a = ap.parse_args()
     repo = os.path.abspath(a.repo)
-    files = list(audit.walk(repo)); cur = []
+    ignore = [re.compile(p) for p in a.ignore]
+    files = [f for f in audit.walk(repo) if not any(r.search(os.path.relpath(f, repo)) for r in ignore)]; cur = []
     for f in files:
         try:
             if os.path.getsize(f) > 1_000_000: continue
