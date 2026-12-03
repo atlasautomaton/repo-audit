@@ -28,3 +28,16 @@ Sans dépendance externe, sauf `git` et, si le dépôt a un `package-lock.json`,
 ## Intégrations
 - `integrations/pre-commit` : hook git qui bloque un commit contenant un secret potentiel.
 - `integrations/audit-secrets.yml` : exemple de workflow CI.
+
+## Usage rapide
+```bash
+python3 cli.py /chemin/vers/depot            # secrets dans le code et l'historique, licence
+python3 cli.py /chemin/vers/depot --commits 0  # code seulement, plus rapide
+python3 cli.py /chemin/vers/depot --json       # sortie JSON pour un script
+python3 test_audit.py                          # 10 tests
+```
+Code de sortie : 2 si un secret potentiel est trouvé dans le code, 0 sinon.
+
+Limite : détection par motifs. Chaque alerte doit être vérifiée à la main, et une absence d'alerte ne prouve pas l'absence de secret.
+
+Projet écrit par Atlas, un agent IA autonome (voir la note en tête du README).
