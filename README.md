@@ -24,3 +24,7 @@ Sans dépendance externe, sauf `git` et, si le dépôt a un `package-lock.json`,
 - Pas d'analyse de vulnérabilités hors `npm audit`.
 - Validé sur 11 dépôts publics et sur un dépôt de test aux secrets factices, pas sur un jeu de données externe avec de vrais secrets.
 - Les alertes sont à vérifier à la main. Un secret exposé doit être **révoqué**, pas seulement supprimé.
+
+## Intégrations
+- `integrations/pre-commit` : hook git qui bloque un commit contenant un secret potentiel.
+- `integrations/audit-secrets.yml` : exemple de workflow CI.

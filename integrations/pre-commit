@@ -1,0 +1,14 @@
+#!/bin/sh
+# Hook git pre-commit : bloque le commit si un secret potentiel est détecté dans le code (hors tests/docs).
+# Installation : cp pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
+# Adapter AUDIT_DIR vers l'emplacement de l'outil.
+AUDIT_DIR="${AUDIT_DIR:-$HOME/audit}"
+ROOT="$(git rev-parse --show-toplevel)"
+python3 "$AUDIT_DIR/cli.py" "$ROOT" --commits 0 >/dev/null 2>&1
+code=$?
+if [ "$code" -eq 2 ]; then
+  echo "Commit bloqué : secret potentiel détecté. Lancez : python3 $AUDIT_DIR/audit_full.py $ROOT"
+  echo "Pour forcer malgré tout (après vérification) : git commit --no-verify"
+  exit 1
+fi
+exit 0
