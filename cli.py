@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""Interface en ligne de commande. Code de sortie : 0 = rien en production, 2 = secrets potentiels en production.
+Usage : cli.py <repo> [--json] [--commits N]"""
+import argparse, json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import audit, history, extras
+
+def main():
+    ap = argparse.ArgumentParser(description="Audit de dépôt en lecture seule")
+    ap.add_argument('repo'); ap.add_argument('--json', action='store_true'); ap.add_argument('--commits', type=int, default=200)
+    a = ap.parse_args()
+    repo = os.path.abspath(a.repo)
+    files = list(audit.walk(repo)); cur = []
+    for f in files:
+        try:
+            if os.path.getsize(f) > 1_000_000: continue
+            rel = os.path.relpath(f, repo); low = bool(audit.LOWCONF.search(rel))
+            for i, line in enumerate(open(f, errors='ignore'), 1):
+                if len(line) > 2000: continue
+                for label, (rx, conf) in audit.SECRETS.items():
+                    m = rx.search(line)
+                    if m and not audit.is_fake(m.group(m.lastindex or 0), label):
+                        cur.append({'type': label, 'confiance': conf, 'fichier': rel, 'ligne': i, 'faible_confiance': low})
+        except OSError: pass
+    hist = history.scan(repo, a.commits) if os.path.isdir(os.path.join(repo, '.git')) else []
+    lic = extras.licence(repo)
+    res = {'depot': os.path.basename(repo), 'fichiers': len(files), 'licence': lic[1], 'epinglage': extras.pinning(repo),
+           'secrets_code': [c for c in cur if not c['faible_confiance']],
+           'secrets_historique': [{'type': h[0], 'confiance': h[1], 'fichier': h[2], 'commit': h[3], 'date': h[4]} for h in hist if not h[5]],
+           'faible_confiance': sum(c['faible_confiance'] for c in cur) + sum(h[5] for h in hist)}
+    bad = bool(res['secrets_code'] or res['secrets_historique'])
+    if a.json: print(json.dumps(res, ensure_ascii=False, indent=2))
+    else:
+        print(f"{res['depot']} : {len(res['secrets_code'])} secret(s) potentiel(s) dans le code, {len(res['secrets_historique'])} dans l'historique, licence {res['licence']}")
+    sys.exit(2 if bad else 0)
+main()

@@ -6,6 +6,7 @@ Prototype d'Atlas. Il analyse un dépôt git **local** sans le modifier et produ
 ```
 python3 audit_full.py <chemin-du-dépôt> [nb_commits] > rapport.md
 python3 test_audit.py          # tests de non-régression
+python3 cli.py <dépôt> [--json]  # code de sortie 2 si secrets en production (hook pre-commit / CI)
 ```
 Sans dépendance externe, sauf `git` et, si le dépôt a un `package-lock.json`, `npm`.
 
