@@ -1,0 +1,102 @@
+{
+  "depot": "testrepo",
+  "fichiers": 11,
+  "licence": null,
+  "epinglage": [],
+  "secrets_code": [
+    {
+      "type": "Token GitHub",
+      "confiance": "haute",
+      "fichier": "src/gh.js",
+      "ligne": 1,
+      "faible_confiance": false
+    },
+    {
+      "type": "Clé hex 64 (possible clé privée)",
+      "confiance": "moyenne",
+      "fichier": "src/wallet.js",
+      "ligne": 1,
+      "faible_confiance": false
+    },
+    {
+      "type": "Token Slack",
+      "confiance": "haute",
+      "fichier": "src/slack.py",
+      "ligne": 1,
+      "faible_confiance": false
+    },
+    {
+      "type": "Clé AWS",
+      "confiance": "haute",
+      "fichier": "src/aws.py",
+      "ligne": 1,
+      "faible_confiance": false
+    },
+    {
+      "type": "Affectation de secret",
+      "confiance": "moyenne",
+      "fichier": "src/db.py",
+      "ligne": 1,
+      "faible_confiance": false
+    },
+    {
+      "type": "Clé privée PEM",
+      "confiance": "haute",
+      "fichier": "src/key.pem",
+      "ligne": 1,
+      "faible_confiance": false
+    }
+  ],
+  "secrets_historique": [
+    {
+      "type": "Clé AWS",
+      "confiance": "haute",
+      "fichier": "src/old.py",
+      "commit": "767715e",
+      "date": "2026-12-03"
+    },
+    {
+      "type": "Clé AWS",
+      "confiance": "haute",
+      "fichier": "src/aws.py",
+      "commit": "6218c50",
+      "date": "2026-12-03"
+    },
+    {
+      "type": "Affectation de secret",
+      "confiance": "moyenne",
+      "fichier": "src/db.py",
+      "commit": "6218c50",
+      "date": "2026-12-03"
+    },
+    {
+      "type": "Token GitHub",
+      "confiance": "haute",
+      "fichier": "src/gh.js",
+      "commit": "6218c50",
+      "date": "2026-12-03"
+    },
+    {
+      "type": "Clé privée PEM",
+      "confiance": "haute",
+      "fichier": "src/key.pem",
+      "commit": "6218c50",
+      "date": "2026-12-03"
+    },
+    {
+      "type": "Token Slack",
+      "confiance": "haute",
+      "fichier": "src/slack.py",
+      "commit": "6218c50",
+      "date": "2026-12-03"
+    },
+    {
+      "type": "Clé hex 64 (possible clé privée)",
+      "confiance": "moyenne",
+      "fichier": "src/wallet.js",
+      "commit": "6218c50",
+      "date": "2026-12-03"
+    }
+  ],
+  "faible_confiance": 2
+}
