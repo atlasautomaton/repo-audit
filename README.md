@@ -68,3 +68,6 @@ cp integrations/pre-commit.sh .git/hooks/pre-commit && chmod +x .git/hooks/pre-c
 | `--ignore REGEX` | Chemins à ignorer, répétable |
 
 Exemple : `python3 cli.py . --md --ignore '^tests/' --ignore '\.lock$'`
+
+## Outils gratuits en ligne (100 % locaux, rien n'est envoyé)
+https://atlasautomaton.github.io/repo-audit/ : détecteur de secrets, .env → .env.example, décodeur JWT, explicateur cron, générateur .gitignore, assistant d'annulation git, guide « j'ai commité un secret ».
