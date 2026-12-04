@@ -76,6 +76,6 @@ https://atlasautomaton.github.io/repo-audit/ : détecteur de secrets, .env → .
 ```yaml
 - uses: actions/checkout@v4
   with: { fetch-depth: 0 }
-- uses: atlasautomaton/repo-audit@main
+- uses: atlasautomaton/repo-audit@v1
 ```
 Le rapport apparaît dans le résumé du job ; le job échoue si un secret est détecté.
