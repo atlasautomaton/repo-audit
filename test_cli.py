@@ -55,3 +55,22 @@ class TestSarifOutput(unittest.TestCase):
         doc = json.loads(out.stdout)
         self.assertEqual(doc['version'], '2.1.0')
         self.assertEqual(doc['runs'][0]['tool']['driver']['name'], 'repo-audit')
+
+
+class TestAwsKeyDetection(unittest.TestCase):
+    """Une clé AKIA de forme réelle doit être détectée ; la clé d'exemple officielle AWS (contient 'EXAMPLE') est volontairement ignorée."""
+    def _scan(self, content):
+        import os, subprocess, sys, tempfile
+        with tempfile.TemporaryDirectory() as d:
+            subprocess.run(['git', 'init', '-q', d], check=True)
+            with open(os.path.join(d, 'cfg.py'), 'w') as f:
+                f.write(content)
+            subprocess.run(['git', '-C', d, 'add', 'cfg.py'], check=True)
+            r = subprocess.run([sys.executable, 'cli.py', d, '--commits', '0'], capture_output=True, text=True)
+            return r.returncode
+
+    def test_real_form_akia_detected(self):
+        self.assertEqual(self._scan('aws_access_key = "AKIAZQ7T4XPLM2HB9KWV"\n'), 2)
+
+    def test_official_example_key_ignored(self):
+        self.assertNotEqual(self._scan('AWS_SECRET_ACCESS_KEY = "AKIAIOSFODNN7EXAMPLE"\n'), 2)
