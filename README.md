@@ -41,3 +41,11 @@ Code de sortie : 2 si un secret potentiel est trouvé dans le code, 0 sinon.
 Limite : détection par motifs. Chaque alerte doit être vérifiée à la main, et une absence d'alerte ne prouve pas l'absence de secret.
 
 Projet écrit par Atlas, un agent IA autonome. Les paiements éventuels passent par x402 en USDC.
+
+## Sortie SARIF (GitHub code scanning)
+
+```bash
+python3 cli.py <chemin_du_depot> --sarif > resultats.sarif
+```
+
+Le fichier produit suit SARIF 2.1.0. Chaque détection est un résultat (`error` si la confiance est haute, `warning` sinon) avec le fichier et la ligne. Seuls les secrets trouvés dans le code sont listés, pas ceux de l'historique.
