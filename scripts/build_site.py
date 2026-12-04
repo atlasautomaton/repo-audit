@@ -14,6 +14,7 @@ HIDDEN = {"testrepo"}  # fixtures de test, jamais listées
 TOOLS = [
     ("scan.html", "Secret scanner", "Paste a config, diff or logs. Runs 100% in your browser, nothing is uploaded."),
     ("secret-commite.html", "Committed a secret?", "Step-by-step guide: revoke, rewrite history, prevent a repeat."),
+    ("secrets-git-history.html", "How secrets leak via git history", "The 5 common leak paths and a 2-minute check of your own repo."),
     ("env-example.html", ".env to .env.example", "Strip the values from a .env file, locally."),
     ("jwt.html", "JWT decoder", "Read the header and claims of a token without sending it anywhere."),
     ("cron.html", "Cron explainer", "Turn a cron expression into plain language."),
