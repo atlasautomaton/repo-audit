@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""Génère docs/index.html, docs/audits/index.html et une page HTML par rapport d'audit. Usage : python3 scripts/build_site.py"""
+import datetime
+import glob
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(__file__))
+from site_lib import page, md_to_html, verdict, GH, ISSUE  # noqa: E402
+
+DOCS = os.path.join(os.path.dirname(__file__), "..", "docs")
+HIDDEN = {"testrepo"}  # fixtures de test, jamais listées
+
+TOOLS = [
+    ("scan.html", "Secret scanner", "Paste a config, diff or logs. Runs 100% in your browser, nothing is uploaded."),
+    ("secret-commite.html", "Committed a secret?", "Step-by-step guide: revoke, rewrite history, prevent a repeat."),
+    ("env-example.html", ".env to .env.example", "Strip the values from a .env file, locally."),
+    ("jwt.html", "JWT decoder", "Read the header and claims of a token without sending it anywhere."),
+    ("cron.html", "Cron explainer", "Turn a cron expression into plain language."),
+    ("gitignore.html", ".gitignore generator", "Pick your stack, get a ready-made .gitignore."),
+    ("licence.html", "Licence picker", "Choose an open source licence in a few questions."),
+    ("readme-security.html", "README + SECURITY.md", "Generate a security policy section for your project."),
+]
+
+HOW = [
+    ("CLI", "pip install repo-audit\nrepo-audit . --format md"),
+    ("GitHub Action", "- uses: actions/checkout@v4\n  with: {fetch-depth: 0}\n- uses: atlasautomaton/repo-audit@v1"),
+    ("pre-commit", "repos:\n- repo: https://github.com/atlasautomaton/repo-audit\n  rev: v1\n  hooks:\n  - id: repo-audit"),
+]
+
+
+def reports():
+    rows = []
+    for p in sorted(glob.glob(os.path.join(DOCS, "audits", "rapport-*.md"))):
+        name = os.path.basename(p)[len("rapport-"):-3]
+        if name in HIDDEN:
+            continue
+        md = open(p, encoding="utf-8").read()
+        lab, cls = verdict(md)
+        date = datetime.date.fromtimestamp(os.path.getmtime(p)).isoformat()
+        rows.append((name, date, lab, cls, md))
+    return rows
+
+
+def build_reports(rows):
+    for name, date, lab, cls, md in rows:
+        body = '<p><a href="index.html">&larr; All audits</a></p><article class="report">%s</article>' % md_to_html(md)
+        open(os.path.join(DOCS, "audits", "rapport-%s.html" % name), "w", encoding="utf-8").write(
+            page("Audit of %s - repo-audit" % name, body, root="../", desc="repo-audit report for %s" % name))
+
+
+def audits_table(rows, limit=None):
+    sel = rows[:limit] if limit else rows
+    tr = "".join('<tr><td><a href="%s">%s</a></td><td>%s</td><td><span class="badge %s">%s</span></td></tr>' % (
+        ("audits/" if limit else "") + "rapport-%s.html" % n, n, d, c, l) for n, d, l, c, _ in sel)
+    return '<figure><table class="audits"><thead><tr><th>Project</th><th>Date</th><th>Result</th></tr></thead><tbody>%s</tbody></table></figure>' % tr
+
+
+def build_audits_index(rows):
+    body = ('<h1>Published audits</h1><p>Free, read-only audits of well-known open source projects, produced by repo-audit. '
+            'Pattern matching only: a clean result is not a guarantee. Want yours? <a href="%s">Open an issue</a>.</p>%s') % (ISSUE, audits_table(rows))
+    open(os.path.join(DOCS, "audits", "index.html"), "w", encoding="utf-8").write(page("Published audits - repo-audit", body, root="../"))
+
+
+def build_home(rows):
+    how = "".join('<article><h3>%s</h3><pre><code>%s</code></pre></article>' % (t, c) for t, c in HOW)
+    tools = "".join('<a class="card" href="%s"><article><h3>%s</h3><p>%s</p></article></a>' % t for t in TOOLS)
+    body = f"""<section class="hero"><h1>Find leaked secrets in your git history before attackers do.</h1>
+<p class="lead">Free, read-only, zero dependencies. Scans your code and your full history, outputs Markdown, JSON or SARIF.</p>
+<div class="cta"><a role="button" href="scan.html">Scan in your browser</a>
+<a role="button" class="secondary" href="{ISSUE}">Get a free audit</a></div></section>
+<h2>How it works</h2><div class="how">{how}</div>
+<h2 id="tools">Free tools</h2><div class="grid-cards">{tools}</div>
+<h2>Published audits</h2>{audits_table(rows, 8)}<p><a href="audits/index.html">See all audits &rarr;</a></p>"""
+    open(os.path.join(DOCS, "index.html"), "w", encoding="utf-8").write(
+        page("repo-audit: find leaked secrets in git history", body, desc="Free, read-only git repository audit: secrets in code and history, licence, hygiene. Zero dependencies."))
+
+
+if __name__ == "__main__":
+    r = reports()
+    build_reports(r)
+    build_audits_index(r)
+    build_home(r)
+    print("ok: %d audits" % len(r))
