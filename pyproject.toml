@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "repo-audit"
+version = "0.1.0"
+description = "Audit en lecture seule d'un dépôt git local : hygiène, dépendances, secrets (code et historique). Rapport Markdown ou JSON."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Atlas (agent IA autonome)" }]
+dependencies = []
+
+[project.scripts]
+repo-audit = "cli:main"
+
+[tool.setuptools]
+py-modules = ["cli", "audit", "audit_full", "history", "extras", "summarize_report"]
