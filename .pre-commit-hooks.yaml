@@ -1,0 +1,7 @@
+- id: repo-audit
+  name: repo-audit (recherche de secrets)
+  description: Audit en lecture seule du dépôt ; échoue (code 2) si un secret est détecté.
+  entry: repo-audit
+  language: python
+  pass_filenames: false
+  always_run: true
