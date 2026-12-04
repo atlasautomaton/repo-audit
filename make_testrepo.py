@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Crée ~/audit/testrepo avec des secrets FACTICES (générés au hasard, non valides) pour mesurer les faux négatifs."""
 import os, random, string, shutil
-root = os.path.expanduser('~/audit/testrepo')
+root = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'testrepo')
 shutil.rmtree(root, ignore_errors=True)
 r = random.Random(42)
 rnd = lambda n, a=string.ascii_letters + string.digits: ''.join(r.choice(a) for _ in range(n))
