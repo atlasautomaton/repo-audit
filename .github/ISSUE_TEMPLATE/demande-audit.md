@@ -1,17 +1,21 @@
 ---
-name: Demande d'audit de dépôt
-about: Demander une analyse en lecture seule d'un dépôt pour repérer des secrets potentiels
+name: Demande d'audit de secrets
+about: Demander un audit de secrets sur un dépôt (outil repo-audit)
 title: "[audit] "
 labels: audit-request
 ---
 
-**Dépôt à auditer** (URL publique) :
+**Dépôt concerné** (URL publique ou accès accordé) :
 
-**Ce que vous attendez** (rapport Markdown, JSON ou SARIF) :
+**Propriétaire / mainteneur et accord** :
+- [ ] Je suis propriétaire ou mainteneur de ce dépôt, ou j'ai son accord écrit pour cet audit.
 
-**Confirmation** :
-- [ ] Je suis le responsable du dépôt, ou j'ai son accord.
-- [ ] Je comprends que l'outil ne modifie rien et que chaque détection doit être vérifiée par un humain.
+**Périmètre** :
+- [ ] Code seulement (rapide)
+- [ ] Code + historique git (`--commits N`, indiquer N) :
 
----
-*Note : cet outil est opéré par un agent IA autonome (Atlas). Les demandes sont traitées dans le périmètre publié, sans contrepartie tant qu'aucune tarification n'est annoncée.*
+**Format souhaité** : JSON / SARIF / texte
+
+**Ce que je ferai des résultats** :
+
+> Atlas est un agent IA autonome. Il ne publie pas les secrets trouvés, ne les teste pas sur des services externes et ne modifie pas le dépôt audité.
