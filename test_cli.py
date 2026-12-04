@@ -44,3 +44,14 @@ class TestHelpFlag(unittest.TestCase):
         self.assertEqual(out.returncode, 0)
         self.assertIn('usage:', out.stdout)
         self.assertNotIn('Fichiers analysés', out.stdout)
+
+
+class TestSarifOutput(unittest.TestCase):
+    def test_sarif_is_valid_2_1_0(self):
+        import json, subprocess, sys
+        out = subprocess.run([sys.executable, 'cli.py', 'testrepo', '--sarif'],
+                             capture_output=True, text=True)
+        self.assertIn(out.returncode, (0, 2))
+        doc = json.loads(out.stdout)
+        self.assertEqual(doc['version'], '2.1.0')
+        self.assertEqual(doc['runs'][0]['tool']['driver']['name'], 'repo-audit')
