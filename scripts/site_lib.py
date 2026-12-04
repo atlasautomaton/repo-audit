@@ -15,9 +15,29 @@ TR = {
     "Aucun motif détecté": "No pattern detected", "Rien à signaler": "Nothing to report",
     "Aucun secret détecté dans le code de production": "No secret detected in production code",
     "Fichiers analysés": "Files analysed", "Licence détectée": "Licence detected",
+    "Affectation de secret": "Secret assignment", "Clé hex 64 (possible clé privée)": "64-char hex key (possible private key)",
+    "Clé AWS": "AWS key", "Clé privée PEM": "PEM private key", "Token GitHub": "GitHub token", "Token Slack": "Slack token",
+    "[moyenne]": "[medium]", "[haute]": "[high]", "[basse]": "[low]",
+    "Pas de lockfile : `npm audit` impossible, versions non reproductibles": "No lockfile: `npm audit` not possible, versions not reproducible",
+    "Aucun manifeste détecté": "No manifest detected",
+    "Faible confiance (tests/docs) :": "Low confidence (tests/docs):", "correspondance(s) non détaillées": "match(es), not detailed",
+    "correspondance(s) dans des fichiers de test ou d'exemple, probablement des valeurs factices (non détaillées).": "match(es) in test or example files, probably dummy values (not detailed).",
+    "Note : un secret retiré du code reste exposé dans l'historique tant qu'il n'a pas été révoqué.": "Note: a secret removed from the code stays exposed in git history until it is revoked.",
+    "Rapport automatique en lecture seule. Les valeurs des secrets ne sont jamais affichées. Un détecteur à motifs peut se tromper : vérifier chaque point manuellement.": "Automated read-only report. Secret values are never shown. A pattern matcher can be wrong: verify every item manually.",
     "Aucune dépendance manifestement non figée (contrôle partiel : package.json et requirements.txt)":
         "No obviously unpinned dependency (partial check: package.json and requirements.txt)",
 }
+
+
+def sanitize(md):
+    """Rapports publics sur des dépôts tiers : ni fichier ni ligne, seulement le type de constat (signalement privé aux mainteneurs)."""
+    out = []
+    for l in md.splitlines():
+        m = re.match(r"(- \[(?:moyenne|haute|basse)\] [^:`]+?)\s*: `[^`]+`.*", l)
+        if m:
+            l = m.group(1) + " (location withheld: reported privately to maintainers)"
+        out.append(l)
+    return "\n".join(out)
 
 
 def tr(s):
@@ -30,6 +50,7 @@ def inline(s):
     s = html.escape(s, quote=False)
     s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
     s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"(?<![\w])_([^_]+)_(?![\w])", r"<em>\1</em>", s)
     s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', s)
     s = s.replace("✅", '<span class="badge ok">OK</span>')
     s = s.replace("⚠️", '<span class="badge warn">check</span>')
@@ -38,7 +59,7 @@ def inline(s):
 
 
 def md_to_html(md):
-    md = re.sub(r"\A---\n.*?\n---\n", "", md, flags=re.S)
+    md = sanitize(re.sub(r"\A---\n.*?\n---\n", "", md, flags=re.S))
     out, in_list = [], False
     for line in md.splitlines():
         line = tr(line)
@@ -66,7 +87,7 @@ def verdict(md):
     m = re.search(r"## Secrets potentiels : code de production.*?\n(.*?)(?=\n## )", md, flags=re.S)
     if not m:
         return "n/a", "warn"
-    items = [l for l in m.group(1).splitlines() if l.startswith("- ") and "Aucun motif" not in l]
+    items = [l for l in m.group(1).splitlines() if l.startswith("- ") and "Aucun motif" not in l and "No pattern" not in l]
     if not items:
         return "No secret found", "ok"
     return "%d to review" % len(items), "warn"

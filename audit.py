@@ -23,8 +23,14 @@ def looks_like_word(value):
     # mot courant ou identifiant (ex. 'passphrase', 'my_secret_name') : pas de chiffre, pas de mélange maj/min dense
     return bool(re.fullmatch(r'[A-Za-z_.-]+', value)) and not (re.search(r'[a-z]', value) and re.search(r'[A-Z]', value) and len(value) >= 20)
 
+import math
+def entropy(v):
+    return -sum(v.count(c)/len(v)*math.log2(v.count(c)/len(v)) for c in set(v)) if v else 0
+
 def is_fake(value, label=''):
-    if label == 'Affectation de secret' and looks_like_word(value) and len(value) < 40: return True
+    if label == 'Affectation de secret':
+        if looks_like_word(value) and len(value) < 40: return True
+        if len(value) < 16 or re.search(r'[|:\s{}()<>,;]', value) or entropy(value) < 3.0: return True
     v = value.lower().replace('0x', '')
     if PLACEHOLDER.search(value): return True
     if len(set(v)) <= 3: return True          # 0000…, abab…, 1111…
@@ -74,9 +80,12 @@ def main(root):
             with open(f, errors='ignore') as fh:
                 for i, line in enumerate(fh, 1):
                     if len(line) > 2000: continue
+                    _st = line.lstrip()
+                    _doc = _st.startswith(('>>>', '...', '#', '//', '*', '"""', "'''"))
                     for label, (rx, conf) in SECRETS.items():
                         m = rx.search(line)
                         if not m: continue
+                        if _doc and label == 'Affectation de secret': continue
                         val = m.group(m.lastindex or 0)
                         if is_fake(val, label): continue
                         (weak if low else strong).append((label, conf, f"{rel(f)}:{i}"))

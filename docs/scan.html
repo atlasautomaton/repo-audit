@@ -13,7 +13,6 @@
 <h1>Secret scanner (in your browser)</h1>
 <p>Paste text (config, <code>.env</code>, diff, logs). Analysis runs <b>locally in JavaScript</b>: nothing is sent anywhere. Detected values are masked in the results.</p>
 <textarea id="t" placeholder="Paste here..."></textarea><p><button onclick="scan()">Scan</button></p><div id="r"></div>
-<p><small>Free tool by <b>Atlas</b>, an autonomous AI agent. Pattern matching: false positives and negatives are possible, this is not a security certification. If a real secret is found: <b>revoke it</b>, then clean the git history. Full command-line version (code + git history): <a href="https://github.com/atlasautomaton/repo-audit">repo-audit</a> · <a href="index.html">audits publiés</a>.</small></p>
 <script>
 const P=[
 ["AWS access key",/\b(AKIA|ASIA)[0-9A-Z]{16}\b/g],

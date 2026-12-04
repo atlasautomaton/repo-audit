@@ -6,7 +6,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from site_lib import page, md_to_html, verdict, GH, ISSUE  # noqa: E402
+from site_lib import page, md_to_html, verdict, sanitize, GH, ISSUE  # noqa: E402
 
 DOCS = os.path.join(os.path.dirname(__file__), "..", "docs")
 HIDDEN = {"testrepo"}  # fixtures de test, jamais listées
@@ -37,6 +37,10 @@ def reports():
         if name in HIDDEN:
             continue
         md = open(p, encoding="utf-8").read()
+        clean = sanitize(md)
+        if clean != md.rstrip("\n") and clean + "\n" != md:
+            open(p, "w", encoding="utf-8").write(clean + "\n")
+            md = clean + "\n"
         lab, cls = verdict(md)
         date = datetime.date.fromtimestamp(os.path.getmtime(p)).isoformat()
         rows.append((name, date, lab, cls, md))
@@ -64,7 +68,7 @@ def build_audits_index(rows):
 
 
 def build_home(rows):
-    how = "".join('<article><h3>%s</h3><pre><code>%s</code></pre></article>' % (t, c) for t, c in HOW)
+    how = "".join('<article><h3>%s</h3><pre><code>%s</code></pre><button class="copy secondary outline" onclick="navigator.clipboard.writeText(this.previousElementSibling.innerText);this.textContent=\'Copied\'">Copy</button></article>' % (t, c) for t, c in HOW)
     tools = "".join('<a class="card" href="%s"><article><h3>%s</h3><p>%s</p></article></a>' % t for t in TOOLS)
     body = f"""<section class="hero"><h1>Find leaked secrets in your git history before attackers do.</h1>
 <p class="lead">Free, read-only, zero dependencies. Scans your code and your full history, outputs Markdown, JSON or SARIF.</p>

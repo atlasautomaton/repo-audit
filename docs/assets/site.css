@@ -22,3 +22,11 @@ footer.site{margin-top:3rem;padding:1.5rem 0;border-top:1px solid var(--pico-mut
 .f{border-left:4px solid #c0262d;padding:.3rem .8rem;margin:.5rem 0;background:rgba(192,38,45,.08)}
 .ok{border-left:4px solid #1a7f37;padding:.3rem .8rem;margin:.5rem 0;background:rgba(26,127,55,.08)}
 textarea{font-family:ui-monospace,monospace}
+
+.how{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.how{grid-template-columns:1fr}}
+.how pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:visible}
+.how button.copy{padding:.2rem .8rem;font-size:.8rem;margin:.5rem 0 0;width:auto}
+header.site,footer.site{padding-inline:1rem}
+header.site nav{flex-wrap:wrap}
+@media(max-width:576px){header.site nav ul{flex-wrap:wrap}}
