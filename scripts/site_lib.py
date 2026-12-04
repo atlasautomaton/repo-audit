@@ -7,6 +7,10 @@ ISSUE = GH + "/issues/1"
 
 # Traduction des intitulés fixes des rapports (le contenu des constats reste tel quel).
 TR = {
+    "Fichiers analysés :": "Files analysed:", "Licence détectée :": "Licence detected:", "Licence :": "Licence:",
+    "Secrets potentiels dans le code :": "Possible secrets in code:", "Secrets potentiels dans l'historique :": "Possible secrets in history:",
+    "Résultats à faible confiance écartés :": "Low-confidence results discarded:", "Historique git (lignes ajoutées, jusqu'à 200 commits)": "Git history (added lines, up to 200 commits)", "Historique git": "Git history",
+    "Pas de dépôt git": "No git repository", "Aucun secret détecté dans l'historique": "No secret detected in history",
     "Hygiène": "Hygiene", "Dépendances": "Dependencies",
     "Secrets potentiels : code de production (à vérifier en priorité)": "Possible secrets: production code (check first)",
     "Faible confiance : tests, fixtures, docs": "Low confidence: tests, fixtures, docs",
@@ -84,6 +88,10 @@ def md_to_html(md):
 
 def verdict(md):
     """Résumé du résultat : (libellé, classe de badge) d'après la section code de production."""
+    c = re.search(r"Secrets potentiels dans le code : (\d+)", md)
+    if c:
+        n = int(c.group(1))
+        return ("No secret found", "ok") if n == 0 else ("%d to review" % n, "warn")
     m = re.search(r"## Secrets potentiels : code de production.*?\n(.*?)(?=\n## )", md, flags=re.S)
     if not m:
         return "n/a", "warn"

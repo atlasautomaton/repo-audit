@@ -1,11 +1,39 @@
 ---
 layout: null
 ---
-# Audit de django
+# Audit de `django`
 
-- Fichiers analysés : 6972
-- Licence : BSD
-- Secrets potentiels dans le code : 0
-- Secrets potentiels dans l'historique : 0
-- Résultats à faible confiance écartés : 14
+Fichiers analysés : 6972
+
+## Hygiène
+- ✅ README
+- ✅ LICENSE
+- ✅ Tests
+- ✅ CI
+- ✅ .gitignore
+
+## Dépendances
+- `pyproject.toml`
+- `package.json`
+- `docs/requirements.txt`
+- `tests/admin_scripts/custom_templates/project_template/additional_dir/requirements.txt`
+- Pas de lockfile : `npm audit` impossible, versions non reproductibles
+
+## Secrets potentiels : code de production (à vérifier en priorité)
+- Aucun motif détecté
+
+## Faible confiance : tests, fixtures, docs
+- 8 correspondance(s) dans des fichiers de test ou d'exemple, probablement des valeurs factices (non détaillées).
+
+
+## Licence et épinglage
+- ✅ Licence détectée : **BSD** (`LICENSE`)
+- ✅ Aucune dépendance manifestement non figée (contrôle partiel : package.json et requirements.txt)
+
+## Historique git (lignes ajoutées, jusqu'à 200 commits)
+- Aucun secret détecté dans le code de production
+- Faible confiance (tests/docs) : 6 correspondance(s) non détaillées
+- Note : un secret retiré du code reste exposé dans l'historique tant qu'il n'a pas été révoqué.
+
+_Rapport automatique en lecture seule. Les valeurs des secrets ne sont jamais affichées. Un détecteur à motifs peut se tromper : vérifier chaque point manuellement._
 
