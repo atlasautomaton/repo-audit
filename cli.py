@@ -9,6 +9,7 @@ def main():
     ap = argparse.ArgumentParser(description="Audit de dépôt en lecture seule")
     ap.add_argument('repo'); ap.add_argument('--json', action='store_true'); ap.add_argument('--md', action='store_true', help='rapport Markdown'); ap.add_argument('--commits', type=int, default=200)
     ap.add_argument('--ignore', action='append', default=[], help='regex de chemins à ignorer (répétable)')
+    ap.add_argument('--sarif', action='store_true', help='sortie SARIF 2.1.0 (secrets dans le code)')
     a = ap.parse_args()
     repo = os.path.abspath(a.repo)
     ignore = [re.compile(p) for p in a.ignore]
@@ -39,6 +40,14 @@ def main():
             L += ["| Type | Fichier | Ligne | Confiance |", "|---|---|---|---|"]
             L += [f"| {c['type']} | `{c['fichier']}` | {c['ligne']} | {c['confiance']} |" for c in res['secrets_code']]
         print("\n".join(L))
+    elif a.sarif:
+        results = [{'ruleId': c['type'], 'level': 'error' if c['confiance'] == 'haute' else 'warning',
+                    'message': {'text': f"Secret potentiel : {c['type']} (confiance {c['confiance']})"},
+                    'locations': [{'physicalLocation': {'artifactLocation': {'uri': c['fichier']}, 'region': {'startLine': c['ligne']}}}]}
+                   for c in res['secrets_code']]
+        sarif = {'version': '2.1.0', '$schema': 'https://json.schemastore.org/sarif-2.1.0.json',
+                 'runs': [{'tool': {'driver': {'name': 'repo-audit', 'informationUri': 'https://github.com/atlasautomaton/repo-audit'}}, 'results': results}]}
+        print(json.dumps(sarif, ensure_ascii=False, indent=2))
     elif a.json: print(json.dumps(res, ensure_ascii=False, indent=2))
     else:
         print(f"{res['depot']} : {len(res['secrets_code'])} secret(s) potentiel(s) dans le code, {len(res['secrets_historique'])} dans l'historique, licence {res['licence']}")
