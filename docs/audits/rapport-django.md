@@ -1,3 +1,6 @@
+---
+layout: null
+---
 # Audit de `django`
 
 Fichiers analysés : 6972

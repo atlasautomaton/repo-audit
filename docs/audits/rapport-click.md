@@ -1,3 +1,6 @@
+---
+layout: null
+---
 # Audit de `click`
 
 Fichiers analysés : 176

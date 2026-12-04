@@ -1,3 +1,6 @@
+---
+layout: null
+---
 # Audit de `is-plain-obj`
 
 Fichiers analysés : 14

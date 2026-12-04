@@ -1,3 +1,6 @@
+---
+layout: null
+---
 # Audit de `lodash`
 
 Fichiers analysés : 64

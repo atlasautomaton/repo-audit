@@ -1,3 +1,6 @@
+---
+layout: null
+---
 # Audit de `fastapi`
 
 Fichiers analysés : 3098

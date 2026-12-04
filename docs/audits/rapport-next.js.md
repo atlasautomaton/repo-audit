@@ -1,3 +1,6 @@
+---
+layout: null
+---
 # Audit de `next.js`
 
 Fichiers analysés : 33802

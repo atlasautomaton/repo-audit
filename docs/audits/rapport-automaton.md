@@ -1,3 +1,6 @@
+---
+layout: null
+---
 # Audit de `automaton`
 
 Fichiers analysés : 211

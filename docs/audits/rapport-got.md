@@ -1,3 +1,6 @@
+---
+layout: null
+---
 # Audit de `got`
 
 Fichiers analysés : 226
