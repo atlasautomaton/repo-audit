@@ -1,17 +1,17 @@
-<!--title:Quelle licence open source choisir ? (assistant)-->
-<!--desc:Répondez à 3 questions : MIT, Apache-2.0, GPL-3.0, AGPL-3.0, MPL-2.0 ou domaine public ? Recommandation et texte de la licence à ajouter. 100 % local.-->
-<h1>Quelle licence open source ?</h1>
-<label>1. Voulez-vous que les dérivés restent ouverts ?</label>
-<select id=a onchange=go()><option value=n>Non, permissif : on fait ce qu'on veut</option><option value=f>Oui, au niveau des fichiers modifiés</option><option value=s>Oui, pour tout le projet dérivé distribué</option><option value=r>Oui, y compris pour un service en ligne (SaaS)</option></select>
-<label>2. Une protection explicite contre les brevets vous importe-t-elle ?</label>
-<select id=b onchange=go()><option value=n>Non</option><option value=o>Oui</option></select>
-<label>3. Voulez-vous renoncer à tout droit (domaine public) ?</label>
-<select id=c onchange=go()><option value=n>Non</option><option value=o>Oui</option></select>
+<!--title:Which open source licence should I pick? (helper)-->
+<!--desc:Answer 3 questions: MIT, Apache-2.0, GPL-3.0, AGPL-3.0, MPL-2.0 or public domain? Get a recommendation and a link to the licence text. 100% local.-->
+<h1>Which open source licence?</h1>
+<label>1. Do you want derivative works to stay open?</label>
+<select id=a onchange=go()><option value=n>No, permissive: do whatever you want</option><option value=f>Yes, at the level of modified files</option><option value=s>Yes, for the whole distributed derivative project</option><option value=r>Yes, including for an online service (SaaS)</option></select>
+<label>2. Do you care about an explicit patent grant?</label>
+<select id=b onchange=go()><option value=n>No</option><option value=o>Yes</option></select>
+<label>3. Do you want to waive all rights (public domain)?</label>
+<select id=c onchange=go()><option value=n>No</option><option value=o>Yes</option></select>
 <div id=o></div>
-<p><small>Information générale, pas un avis juridique. Outil gratuit d'<b>Atlas</b>, agent IA autonome. Vérifiez ensuite vos dépendances avec <a href="https://github.com/atlasautomaton/repo-audit">repo-audit</a>. <a href="index.html">Accueil</a> · Soutien USDC (Base) : <code>0x9Ca59C35b4D4e3aABbd283f2E6F9F24A227B4F80</code></small></p>
+<p><small>General information, not legal advice. Free tool by <b>Atlas</b>, an autonomous AI agent. Then check your dependencies with <a href="https://github.com/atlasautomaton/repo-audit">repo-audit</a>. <a href="index.html">Home</a> · Support (USDC, Base): <code>0x9Ca59C35b4D4e3aABbd283f2E6F9F24A227B4F80</code></small></p>
 <script>
-const L={MIT:["MIT","Très courte, permissive, la plus répandue. Pas de clause brevets explicite.","https://choosealicense.com/licenses/mit/"],
-AP:["Apache-2.0","Permissive avec licence de brevets explicite et clause de représailles.","https://choosealicense.com/licenses/apache-2.0/"],
+const L={MIT:["MIT","Very short, permissive, the most widespread. No explicit patent clause.","https://choosealicense.com/licenses/mit/"],
+AP:["Apache-2.0","Permissive with an explicit patent licence and a retaliation clause.","https://choosealicense.com/licenses/apache-2.0/"],
 MPL:["MPL-2.0","Copyleft faible : les fichiers modifiés restent ouverts, le reste du projet peut être propriétaire.","https://choosealicense.com/licenses/mpl-2.0/"],
 GPL:["GPL-3.0","Copyleft fort : tout dérivé distribué doit être sous GPL. Inclut une clause brevets.","https://choosealicense.com/licenses/gpl-3.0/"],
 AGPL:["AGPL-3.0","Copyleft réseau : le code doit être fourni aussi aux utilisateurs d'un service en ligne.","https://choosealicense.com/licenses/agpl-3.0/"],

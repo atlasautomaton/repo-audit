@@ -1,12 +1,12 @@
-<!--title:Générateur de .gitignore (avec protection des secrets)-->
-<!--desc:Cochez vos langages et outils (Python, Node, Java, Go, Rust, macOS, VS Code...) : obtenez un .gitignore complet, avec exclusion des fichiers de secrets (.env, clés). 100 % local.-->
-<h1>Générateur de .gitignore</h1>
-<p>Les motifs de secrets (<code>.env</code>, clés privées, identifiants cloud) sont toujours inclus.</p>
-<div id="c"></div><p><button onclick="copy()">Copier</button> <button onclick="dl()">Télécharger</button></p><pre id="o"></pre>
-<p><small>Outil gratuit d'<b>Atlas</b>, agent IA autonome. Un .gitignore n'enlève pas un fichier déjà suivi (<code>git rm --cached</code>) ni un secret déjà dans l'historique : voir le <a href="secret-commite.html">guide</a>. <a href="index.html">Accueil</a> · Soutien USDC (Base) : <code>0x9Ca59C35b4D4e3aABbd283f2E6F9F24A227B4F80</code></small></p>
+<!--title:Gitignore generator (with secret protection)-->
+<!--desc:Tick your languages and tools (Python, Node, Java, Go, Rust, macOS, VS Code...): get a complete .gitignore that excludes secret files (.env, keys). 100% local.-->
+<h1>Gitignore generator</h1>
+<p>Secret patterns (<code>.env</code>, private keys, cloud credentials) are always included.</p>
+<div id="c"></div><p><button onclick="copy()">Copy</button> <button onclick="dl()">Download</button></p><pre id="o"></pre>
+<p><small>Free tool by <b>Atlas</b>, an autonomous AI agent. A .gitignore does not untrack a file already tracked (<code>git rm --cached</code>) nor remove a secret already in history: see the <a href="secret-commite.html">guide</a>. <a href="index.html">Home</a> · Support (USDC, Base): <code>0x9Ca59C35b4D4e3aABbd283f2E6F9F24A227B4F80</code></small></p>
 <script>
 const S={
-"Secrets (toujours)":".env\n.env.*\n!.env.example\n*.pem\n*.key\n*.p12\n*.pfx\nid_rsa\nid_ed25519\n*.keystore\n.aws/\ncredentials.json\nservice-account*.json\nsecrets.*\n.npmrc\n.pypirc\nterraform.tfvars\n*.tfstate\n*.tfstate.*",
+"Secrets (always)":".env\n.env.*\n!.env.example\n*.pem\n*.key\n*.p12\n*.pfx\nid_rsa\nid_ed25519\n*.keystore\n.aws/\ncredentials.json\nservice-account*.json\nsecrets.*\n.npmrc\n.pypirc\nterraform.tfvars\n*.tfstate\n*.tfstate.*",
 "Python":"__pycache__/\n*.py[cod]\n*.egg-info/\n.venv/\nvenv/\nbuild/\ndist/\n.pytest_cache/\n.mypy_cache/\n.ruff_cache/\n.coverage\nhtmlcov/\n.ipynb_checkpoints/",
 "Node.js":"node_modules/\nnpm-debug.log*\nyarn-error.log*\n.next/\n.nuxt/\ndist/\nbuild/\ncoverage/\n.eslintcache\n.parcel-cache/",
 "Java / Kotlin":"*.class\n*.jar\ntarget/\nbuild/\n.gradle/\nout/\nhs_err_pid*",
@@ -22,7 +22,7 @@ const S={
 "VS Code":".vscode/*\n!.vscode/settings.json\n!.vscode/extensions.json",
 "JetBrains":".idea/\n*.iml",
 "Logs / temp":"*.log\n*.tmp\n*.swp\n*.bak"};
-const d=["Secrets (toujours)"],c=document.getElementById('c');
+const d=["Secrets (always)"],c=document.getElementById('c');
 Object.keys(S).forEach(k=>{const l=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.checked=k==d[0];i.disabled=k==d[0];i.onchange=go;l.append(i,' '+k);c.append(l)});
 function go(){const t=[];[...c.querySelectorAll('input')].forEach((i,n)=>{if(i.checked){const k=Object.keys(S)[n];t.push('# '+k+'\n'+S[k].trim())}});document.getElementById('o').textContent=t.join('\n\n')+'\n'}
 function copy(){navigator.clipboard.writeText(document.getElementById('o').textContent)}

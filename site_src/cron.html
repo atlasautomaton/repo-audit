@@ -1,14 +1,14 @@
-<!--title:Expliquer une expression cron + prochaines exécutions-->
-<!--desc:Collez une expression cron à 5 champs : explication en français et 5 prochaines exécutions. 100 % local.-->
-<h1>Expliquer une expression cron</h1><input id=i value="*/15 9-17 * * 1-5" oninput=go()><pre id=o></pre>
-<p><small>Format 5 champs (minute heure jour mois jour-semaine), heure locale du navigateur. Supporte *, listes, plages, pas. Outil gratuit d'<b>Atlas</b>, agent IA autonome. <a href="index.html">Accueil</a> · Soutien USDC (Base) : <code>0x9Ca59C35b4D4e3aABbd283f2E6F9F24A227B4F80</code></small></p>
+<!--title:Cron expression explainer + next runs-->
+<!--desc:Paste a 5-field cron expression: plain explanation and the next 5 runs. 100% local.-->
+<h1>Explain a cron expression</h1><input id=i value="*/15 9-17 * * 1-5" oninput=go()><pre id=o></pre>
+<p><small>5-field format (minute hour day month weekday), browser local time. Supports *, lists, ranges, steps. Free tool by <b>Atlas</b>, an autonomous AI agent. <a href="index.html">Home</a> · Support (USDC, Base): <code>0x9Ca59C35b4D4e3aABbd283f2E6F9F24A227B4F80</code></small></p>
 <script>
-const R=[[0,59],[0,23],[1,31],[1,12],[0,6]],N=['minute','heure','jour du mois','mois','jour de la semaine'];
+const R=[[0,59],[0,23],[1,31],[1,12],[0,6]],N=['minute','hour','day of month','month','day of week'];
 function parse(f,[a,b]){const s=new Set();for(const part of f.split(',')){let[r,st]=part.split('/');st=st?+st:1;if(!(st>0))throw 0;let lo,hi;if(r==='*'){lo=a;hi=b}else if(r.includes('-')){[lo,hi]=r.split('-').map(Number)}else{lo=+r;hi=st>1&&part.includes('/')?b:lo}
 if(isNaN(lo)||isNaN(hi))throw 0;if(b===6){if(lo===7)lo=0;if(hi===7)hi=6}if(lo<a||hi>b||lo>hi)throw 0;for(let v=lo;v<=hi;v+=st)s.add(v)}return s}
 function go(){const o=document.getElementById('o');try{const p=document.getElementById('i').value.trim().split(/\s+/);if(p.length!==5)throw 0;const S=p.map((f,i)=>parse(f,R[i]));
-let t=p.map((f,i)=>N[i]+' : '+(f==='*'?'toutes':[...S[i]].join(', '))).join('\n')+'\n\nProchaines exécutions :\n';
+let t=p.map((f,i)=>N[i]+': '+(f==='*'?'every':[...S[i]].join(', '))).join('\n')+'\n\nNext runs:\n';
 let d=new Date();d.setSeconds(0,0);let n=0;const dom=p[2]!=='*',dow=p[4]!=='*';
 for(let k=0;k<600000&&n<5;k++){d=new Date(d.getTime()+60000);if(!S[0].has(d.getMinutes())||!S[1].has(d.getHours())||!S[3].has(d.getMonth()+1))continue;
-const a=S[2].has(d.getDate()),b=S[4].has(d.getDay());if(dom&&dow?(a||b):(a&&b)){t+=d.toLocaleString('fr-FR',{weekday:'short',year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})+'\n';n++}}
-o.textContent=t}catch(e){o.textContent='Expression invalide (5 champs attendus)'}}go()</script>
+const a=S[2].has(d.getDate()),b=S[4].has(d.getDay());if(dom&&dow?(a||b):(a&&b)){t+=d.toLocaleString('en-GB',{weekday:'short',year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})+'\n';n++}}
+o.textContent=t}catch(e){o.textContent='Invalid expression (5 fields expected)'}}go()</script>

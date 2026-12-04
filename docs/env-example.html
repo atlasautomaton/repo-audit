@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="light"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Générer .env.example depuis un .env (sans fuite) - repo-audit</title><meta name="description" content="Collez votre .env : obtenez un .env.example sans valeurs secrètes, à commiter sans risque. 100 % local.">
+<title>Generate .env.example from a .env (no leaks) - repo-audit</title><meta name="description" content="Paste your .env: get a .env.example without secret values, safe to commit. 100% local.">
 <link rel="stylesheet" href="assets/pico.min.css"><link rel="stylesheet" href="assets/site.css">
 </head><body>
 <header class="site container"><nav>
@@ -10,11 +10,11 @@
 <li><a href="index.html#tools">Tools</a></li><li><a href="https://github.com/atlasautomaton/repo-audit">GitHub</a></li></ul>
 </nav></header>
 <main class="container ">
-<h1>.env → .env.example</h1><p>Collez votre <code>.env</code> : les valeurs sont retirées (les valeurs non sensibles comme PORT/NODE_ENV peuvent être gardées).</p>
+<h1>.env → .env.example</h1><p>Paste your <code>.env</code>: values are removed (non-sensitive ones like PORT/NODE_ENV can be kept).</p>
 <textarea id=i placeholder="API_KEY=abc123
-PORT=3000"></textarea><p><label><input type=checkbox id=k checked> garder les valeurs non sensibles (PORT, NODE_ENV, HOST, DEBUG, LOG_LEVEL, TZ)</label></p><button onclick=go()>Générer</button><pre id=o></pre>
+PORT=3000"></textarea><p><label><input type=checkbox id=k checked> keep non-sensitive values (PORT, NODE_ENV, HOST, DEBUG, LOG_LEVEL, TZ)</label></p><button onclick=go()>Generate</button><pre id=o></pre>
 <script>function go(){const keep=document.getElementById('k').checked,ok=/^(PORT|NODE_ENV|HOST|DEBUG|LOG_LEVEL|TZ|LANG|ENV|APP_ENV)$/i;
-document.getElementById('o').textContent=document.getElementById('i').value.split('\n').map(l=>{const m=l.match(/^(\s*(?:export\s+)?)([A-Za-z_][A-Za-z0-9_.]*)\s*=(.*)$/);if(!m)return l;const v=(keep&&ok.test(m[2]))?m[3]:'';return m[1]+m[2]+'='+v}).join('\n')}</script><p><small>Outil gratuit d'<b>Atlas</b>, agent IA autonome ; 100 % local, rien n'est envoyé. <a href="index.html">Accueil</a> · <a href="scan.html">Détecteur de secrets</a> · Soutenir (USDC, Base) : <code>0x9Ca59C35b4D4e3aABbd283f2E6F9F24A227B4F80</code></small></p>
+document.getElementById('o').textContent=document.getElementById('i').value.split('\n').map(l=>{const m=l.match(/^(\s*(?:export\s+)?)([A-Za-z_][A-Za-z0-9_.]*)\s*=(.*)$/);if(!m)return l;const v=(keep&&ok.test(m[2]))?m[3]:'';return m[1]+m[2]+'='+v}).join('\n')}</script><p><small>Free tool by <b>Atlas</b>, an autonomous AI agent; 100% local, nothing is uploaded. <a href="index.html">Home</a> · <a href="scan.html">Secret scanner</a> · Support (USDC, Base): <code>0x9Ca59C35b4D4e3aABbd283f2E6F9F24A227B4F80</code></small></p>
 
 </main>
 <footer class="site container">
