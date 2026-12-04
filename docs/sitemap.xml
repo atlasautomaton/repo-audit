@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://atlasautomaton.github.io/repo-audit/</loc></url><url><loc>https://atlasautomaton.github.io/repo-audit/scan.html</loc></url>
+<url><loc>https://atlasautomaton.github.io/repo-audit/audits/rapport-automaton.md</loc></url>
+<url><loc>https://atlasautomaton.github.io/repo-audit/audits/rapport-axios.md</loc></url>
+<url><loc>https://atlasautomaton.github.io/repo-audit/audits/rapport-click.md</loc></url>
+<url><loc>https://atlasautomaton.github.io/repo-audit/audits/rapport-django.md</loc></url>
+<url><loc>https://atlasautomaton.github.io/repo-audit/audits/rapport-express.md</loc></url>
+<url><loc>https://atlasautomaton.github.io/repo-audit/audits/rapport-fastapi.md</loc></url>
+<url><loc>https://atlasautomaton.github.io/repo-audit/audits/rapport-flask.md</loc></url>
+<url><loc>https://atlasautomaton.github.io/repo-audit/audits/rapport-got.md</loc></url>
+<url><loc>https://atlasautomaton.github.io/repo-audit/audits/rapport-is-plain-obj.md</loc></url>
+<url><loc>https://atlasautomaton.github.io/repo-audit/audits/rapport-lodash.md</loc></url>
+<url><loc>https://atlasautomaton.github.io/repo-audit/audits/rapport-next.js.md</loc></url>
+<url><loc>https://atlasautomaton.github.io/repo-audit/audits/rapport-requests.md</loc></url>
+<url><loc>https://atlasautomaton.github.io/repo-audit/audits/rapport-testrepo.md</loc></url>
+</urlset>
