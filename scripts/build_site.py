@@ -18,6 +18,7 @@ TOOLS = [
     ("jwt.html", "JWT decoder", "Read the header and claims of a token without sending it anywhere."),
     ("cron.html", "Cron explainer", "Turn a cron expression into plain language."),
     ("gitignore.html", ".gitignore generator", "Pick your stack, get a ready-made .gitignore."),
+    ("dockerignore.html", ".dockerignore generator", "Keep .env files, keys and .git out of your Docker image."),
     ("licence.html", "Licence picker", "Choose an open source licence in a few questions."),
     ("readme-security.html", "README + SECURITY.md", "Generate a security policy section for your project."),
 ]
