@@ -34,3 +34,13 @@ class CliTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main(verbosity=1)
+
+
+class TestHelpFlag(unittest.TestCase):
+    def test_audit_help_does_not_audit_help_path(self):
+        import subprocess, sys
+        out = subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), 'audit.py'), '--help'],
+                             capture_output=True, text=True)
+        self.assertEqual(out.returncode, 0)
+        self.assertIn('usage:', out.stdout)
+        self.assertNotIn('Fichiers analysés', out.stdout)

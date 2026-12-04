@@ -95,4 +95,7 @@ def main(root):
     print("\n".join(out))
 
 if __name__ == '__main__':
+    if len(sys.argv) > 1 and sys.argv[1] in ('-h', '--help'):
+        print("usage: audit.py [dépôt]\n\nAudit de dépôt en lecture seule. Sans argument, audite le dossier courant.\nPour les options (--json, --md, --sarif, --ignore), utiliser cli.py.")
+        sys.exit(0)
     main(sys.argv[1] if len(sys.argv) > 1 else '.')
