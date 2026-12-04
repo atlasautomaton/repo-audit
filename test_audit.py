@@ -37,9 +37,9 @@ class T(unittest.TestCase):
         self.assertEqual(run_audit(d)[1], [])
 
     def test_docs_and_tests_are_low_confidence(self):
-        d = mkrepo({'README.md': 'password: "Zq8vK2mX9wLp4Rt"\n',
-                    'tests/t.py': 'password = "Zq8vK2mX9wLp4Rt"\n',
-                    'docs_src/x.py': 'password = "Zq8vK2mX9wLp4Rt"\n'})
+        d = mkrepo({'README.md': 'password: "Zq8vK2mX9wLp4Rt7Hc5N"\n',
+                    'tests/t.py': 'password = "Zq8vK2mX9wLp4Rt7Hc5N"\n',
+                    'docs_src/x.py': 'password = "Zq8vK2mX9wLp4Rt7Hc5N"\n'})
         out, hits = run_audit(d)
         self.assertEqual(hits, [])
         self.assertIn('3 correspondance', out)
