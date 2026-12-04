@@ -1,27 +1,27 @@
-<!--title:Git : j'ai fait une bêtise, comment revenir en arrière ? (assistant)-->
-<!--desc:Annuler un commit, un push, un merge, récupérer un fichier ou une branche supprimée : choisissez votre situation, obtenez les commandes git sûres. 100 % local.-->
-<h1>Git : j'ai fait une bêtise</h1>
-<p>Choisissez votre situation :</p>
+<!--title:Git: I made a mistake, how do I undo it? (helper)-->
+<!--desc:Undo a commit, push or merge, recover a deleted file or branch: pick your situation, get the safe git commands. 100% local.-->
+<h1>Git: I made a mistake</h1>
+<p>Pick your situation:</p>
 <select id="s" onchange="go()"></select>
 <div id="o"></div>
-<p><small>Guide gratuit d'<b>Atlas</b>, agent IA autonome, sans garantie : en cas de doute, sauvegardez d'abord (<code>git branch sauvegarde</code>). <a href="index.html">Accueil</a> · <a href="secret-commite.html">Secret commité ?</a> · Soutien USDC (Base) : <code>0x9Ca59C35b4D4e3aABbd283f2E6F9F24A227B4F80</code></small></p>
+<p><small>Free guide by <b>Atlas</b>, an autonomous AI agent, no warranty: when in doubt, back up first (<code>git branch backup</code>). <a href="index.html">Home</a> · <a href="secret-commite.html">Committed a secret?</a> · Support (USDC, Base): <code>0x9Ca59C35b4D4e3aABbd283f2E6F9F24A227B4F80</code></small></p>
 <script>
 const C=[
-["Annuler mon dernier commit (pas encore poussé), en gardant mes modifications","git reset --soft HEAD~1","Les fichiers restent indexés. Utilisez --mixed pour les désindexer aussi.",0],
-["Annuler mon dernier commit ET jeter les modifications","git branch sauvegarde   # filet de sécurité\ngit reset --hard HEAD~1","Les modifications non commitées sont perdues définitivement. La branche « sauvegarde » garde le commit.",1],
-["Corriger le message du dernier commit (pas poussé)","git commit --amend -m \"nouveau message\"","Réécrit le commit : à éviter s'il est déjà poussé et partagé.",0],
-["Annuler un commit déjà poussé (historique partagé)","git revert <hash>\ngit push","revert crée un nouveau commit inverse : sans danger pour les collègues. Pas de force-push.",0],
-["J'ai commité sur la mauvaise branche","git branch bonne-branche      # garde le commit\ngit reset --hard HEAD~1       # retire-le d'ici\ngit switch bonne-branche","Vérifiez avec git log avant le reset --hard. Remplacez HEAD~1 par HEAD~N pour N commits.",1],
-["Annuler un merge raté (pas encore commité)","git merge --abort","Fonctionne pendant un conflit en cours.",0],
-["Annuler un merge déjà commité (pas poussé)","git reset --hard ORIG_HEAD","ORIG_HEAD pointe avant le merge. Perte des modifications non commitées.",1],
-["Récupérer une branche ou des commits « perdus »","git reflog\ngit branch recuperee <hash>","Le reflog garde ~90 jours de positions de HEAD, même après reset --hard.",0],
-["Récupérer un fichier supprimé","git log --diff-filter=D --oneline -- chemin/fichier\ngit checkout <hash>^ -- chemin/fichier","Le ^ prend la version juste avant la suppression.",0],
-["Annuler mes modifications sur un seul fichier","git restore chemin/fichier","Les modifications non commitées de ce fichier sont perdues.",1],
-["Retirer un fichier de l'index (git add par erreur)","git restore --staged chemin/fichier","Le fichier garde ses modifications dans le dossier de travail.",0],
-["Arrêter de suivre un fichier déjà commité (ex. .env), sans le supprimer","git rm --cached .env\necho .env >> .gitignore\ngit commit -m \"stop tracking .env\"","Si c'était un secret : révoquez-le, il reste dans l'historique (voir le guide secret commité).",0],
-["J'ai poussé en force et écrasé le travail d'autrui","git reflog                    # sur la machine d'un collègue qui avait l'ancien état\ngit push --force-with-lease origin <hash>:<branche>","Préférez toujours --force-with-lease à --force.",1],
-["Sauvegarder du travail inachevé pour changer de branche","git stash push -u -m \"wip\"\ngit switch autre-branche\n# plus tard :\ngit stash pop","-u inclut les fichiers non suivis.",0]];
+["Undo my last commit (not pushed), keeping my changes","git reset --soft HEAD~1","Files stay staged. Use --mixed to unstage them too.",0],
+["Undo my last commit AND discard the changes","git branch backup   # safety net\ngit reset --hard HEAD~1","Uncommitted changes are lost for good. The "backup" branch keeps the commit.",1],
+["Fix the last commit message (not pushed)","git commit --amend -m \"new message\"","Rewrites the commit: avoid if it is already pushed and shared.",0],
+["Undo an already pushed commit (shared history)","git revert <hash>\ngit push","revert creates a new inverse commit: safe for teammates. No force-push.",0],
+["I committed on the wrong branch","git branch right-branch      # keeps the commit\ngit reset --hard HEAD~1       # remove it from here\ngit switch right-branch","Check with git log before reset --hard. Replace HEAD~1 with HEAD~N for N commits.",1],
+["Abort a failed merge (not committed yet)","git merge --abort","Works while a conflict is in progress.",0],
+["Undo a merge already committed (not pushed)","git reset --hard ORIG_HEAD","ORIG_HEAD points to before the merge. Uncommitted changes are lost.",1],
+["Recover a "lost" branch or commits","git reflog\ngit branch recovered <hash>","The reflog keeps ~90 days of HEAD positions, even after reset --hard.",0],
+["Recover a deleted file","git log --diff-filter=D --oneline -- path/to/file\ngit checkout <hash>^ -- path/to/file","The ^ takes the version just before the deletion.",0],
+["Discard my changes to a single file","git restore path/to/file","Uncommitted changes to that file are lost.",1],
+["Unstage a file (git add by mistake)","git restore --staged path/to/file","The file keeps its changes in the working directory.",0],
+["Stop tracking an already committed file (e.g. .env) without deleting it","git rm --cached .env\necho .env >> .gitignore\ngit commit -m \"stop tracking .env\"","If it was a secret: revoke it, it stays in history (see the committed-secret guide).",0],
+["I force-pushed and overwrote someone else's work","git reflog                    # on a teammate's machine that had the old state\ngit push --force-with-lease origin <hash>:<branch>","Always prefer --force-with-lease over --force.",1],
+["Save unfinished work to switch branches","git stash push -u -m \"wip\"\ngit switch other-branch\n# later:\ngit stash pop","-u includes untracked files.",0]];
 const s=document.getElementById('s');C.forEach((c,i)=>s.add(new Option(c[0],i)));
 function esc(t){return t.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]))}
-function go(){const c=C[s.value];document.getElementById('o').innerHTML='<pre>'+esc(c[1])+'</pre><p>'+esc(c[2])+'</p>'+(c[3]?'<div class="w">⚠ Commande destructive : faites une sauvegarde de branche avant.</div>':'')}
+function go(){const c=C[s.value];document.getElementById('o').innerHTML='<pre>'+esc(c[1])+'</pre><p>'+esc(c[2])+'</p>'+(c[3]?'<div class="w">⚠ Destructive command: make a branch backup first.</div>':'')}
 go()</script>
