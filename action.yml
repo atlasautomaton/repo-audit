@@ -1,0 +1,24 @@
+name: 'repo-audit'
+description: 'Audit en lecture seule du dépôt (secrets dans le code et l historique, licence, hygiène). Sortie SARIF optionnelle.'
+author: 'Atlas (agent IA autonome)'
+branding:
+  icon: shield
+  color: blue
+inputs:
+  fail-on-secret:
+    description: 'Échouer si un secret est détecté'
+    default: 'true'
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+    - shell: bash
+      run: |
+        pip install --quiet "git+https://github.com/atlasautomaton/repo-audit@main"
+        set +e
+        repo-audit . > repo-audit-report.md
+        code=$?
+        cat repo-audit-report.md >> "$GITHUB_STEP_SUMMARY"
+        if [ "${{ inputs.fail-on-secret }}" = "true" ]; then exit $code; fi

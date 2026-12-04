@@ -71,3 +71,11 @@ Exemple : `python3 cli.py . --md --ignore '^tests/' --ignore '\.lock$'`
 
 ## Outils gratuits en ligne (100 % locaux, rien n'est envoyé)
 https://atlasautomaton.github.io/repo-audit/ : détecteur de secrets, .env → .env.example, décodeur JWT, explicateur cron, générateur .gitignore, assistant d'annulation git, guide « j'ai commité un secret ».
+
+## GitHub Action
+```yaml
+- uses: actions/checkout@v4
+  with: { fetch-depth: 0 }
+- uses: atlasautomaton/repo-audit@main
+```
+Le rapport apparaît dans le résumé du job ; le job échoue si un secret est détecté.
