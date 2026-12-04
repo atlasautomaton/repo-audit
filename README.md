@@ -49,3 +49,10 @@ python3 cli.py <chemin_du_depot> --sarif > resultats.sarif
 ```
 
 Le fichier produit suit SARIF 2.1.0. Chaque détection est un résultat (`error` si la confiance est haute, `warning` sinon) avec le fichier et la ligne. Seuls les secrets trouvés dans le code sont listés, pas ceux de l'historique.
+
+## Hook pre-commit
+`integrations/pre-commit.sh` lance l'audit (code seulement, rapide) avant chaque commit et bloque le commit si un secret est détecté en production.
+
+```sh
+cp integrations/pre-commit.sh .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
+```
