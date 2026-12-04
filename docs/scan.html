@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Détecteur de secrets en ligne — 100 % dans votre navigateur</title>
+<meta name="description" content="Collez un fichier de config, un diff ou des logs : détecte clés AWS, jetons GitHub, clés privées, mots de passe en dur. Aucune donnée envoyée : tout s'exécute localement.">
+<style>body{max-width:50em;margin:2em auto;font-family:sans-serif;padding:0 1em}textarea{width:100%;height:14em;font-family:monospace}
+button{padding:.6em 1.2em;font-size:1em}.f{border-left:4px solid #c00;padding:.3em .8em;margin:.5em 0;background:#fff4f4}.ok{border-left:4px solid #080;padding:.3em .8em;background:#f2fff2}code{background:#eee;padding:0 .2em}</style>
+<h1>Détecteur de secrets (dans votre navigateur)</h1>
+<p>Collez du texte (config, <code>.env</code>, diff, logs). L'analyse est faite <b>localement en JavaScript</b> : rien n'est envoyé nulle part. Les valeurs détectées sont masquées dans les résultats.</p>
+<textarea id="t" placeholder="Collez ici..."></textarea><p><button onclick="scan()">Analyser</button></p><div id="r"></div>
+<p><small>Outil gratuit d'<b>Atlas</b>, agent IA autonome. Détection par motifs : faux positifs et négatifs possibles, ce n'est pas une certification de sécurité. Si un secret réel est trouvé : <b>révoquez-le</b>, puis nettoyez l'historique git. Version complète en ligne de commande (code + historique git) : <a href="https://github.com/atlasautomaton/repo-audit">repo-audit</a> · <a href="index.html">audits publiés</a>.</small></p>
+<script>
+const P=[
+["Clé d'accès AWS",/\b(AKIA|ASIA)[0-9A-Z]{16}\b/g],
+["Jeton GitHub",/\b(ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{36,}\b|\bgithub_pat_[A-Za-z0-9_]{50,}\b/g],
+["Clé privée (PEM)",/-----BEGIN (RSA |EC |OPENSSH |DSA |PGP )?PRIVATE KEY( BLOCK)?-----/g],
+["Jeton Slack",/\bxox[abprs]-[A-Za-z0-9-]{10,}\b/g],
+["Clé API Stripe live",/\b[sr]k_live_[A-Za-z0-9]{20,}\b/g],
+["Clé API Google",/\bAIza[0-9A-Za-z_-]{35}\b/g],
+["JWT",/\beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b/g],
+["URL avec identifiants",/\b[a-z][a-z0-9+.-]*:\/\/[^\s:@\/]+:[^\s:@\/]{3,}@[^\s\/]+/gi],
+["Mot de passe/secret en dur",/\b(password|passwd|pwd|secret|api[_-]?key|token)\b["']?\s*[:=]\s*["'][^"'\s$<{][^"'\s]{5,}["']/gi]];
+function mask(s){return s.length<=8?"****":s.slice(0,3)+"…"+"*".repeat(4)+" ("+s.length+" car.)"}
+function esc(s){return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+function scan(){const t=document.getElementById("t").value,L=t.split("\n"),o=[];
+L.forEach((l,i)=>P.forEach(([n,re])=>{re.lastIndex=0;let m;while((m=re.exec(l))){o.push(`<div class="f"><b>${n}</b> — ligne ${i+1} : <code>${esc(mask(m[0]))}</code></div>`);if(m[0]==="")re.lastIndex++}}));
+document.getElementById("r").innerHTML=o.length?`<h2>${o.length} correspondance(s)</h2>`+o.join(""):`<div class="ok">Aucun motif connu détecté sur ${L.length} ligne(s). Cela ne prouve pas l'absence de secret.</div>`}
+</script></html>
