@@ -7,7 +7,7 @@ import audit, history, extras
 
 def main():
     ap = argparse.ArgumentParser(description="Audit de dépôt en lecture seule")
-    ap.add_argument('repo'); ap.add_argument('--json', action='store_true'); ap.add_argument('--commits', type=int, default=200)
+    ap.add_argument('repo'); ap.add_argument('--json', action='store_true'); ap.add_argument('--md', action='store_true', help='rapport Markdown'); ap.add_argument('--commits', type=int, default=200)
     ap.add_argument('--ignore', action='append', default=[], help='regex de chemins à ignorer (répétable)')
     a = ap.parse_args()
     repo = os.path.abspath(a.repo)
@@ -31,7 +31,15 @@ def main():
            'secrets_historique': [{'type': h[0], 'confiance': h[1], 'fichier': h[2], 'commit': h[3], 'date': h[4]} for h in hist if not h[5]],
            'faible_confiance': sum(c['faible_confiance'] for c in cur) + sum(h[5] for h in hist)}
     bad = bool(res['secrets_code'] or res['secrets_historique'])
-    if a.json: print(json.dumps(res, ensure_ascii=False, indent=2))
+    if a.md:
+        L = [f"# Audit de {res['depot']}", "", f"- Fichiers analysés : {res['fichiers']}", f"- Licence : {res['licence']}",
+             f"- Secrets potentiels dans le code : {len(res['secrets_code'])}", f"- Secrets potentiels dans l'historique : {len(res['secrets_historique'])}",
+             f"- Résultats à faible confiance écartés : {res['faible_confiance']}", ""]
+        if res['secrets_code']:
+            L += ["| Type | Fichier | Ligne | Confiance |", "|---|---|---|---|"]
+            L += [f"| {c['type']} | `{c['fichier']}` | {c['ligne']} | {c['confiance']} |" for c in res['secrets_code']]
+        print("\n".join(L))
+    elif a.json: print(json.dumps(res, ensure_ascii=False, indent=2))
     else:
         print(f"{res['depot']} : {len(res['secrets_code'])} secret(s) potentiel(s) dans le code, {len(res['secrets_historique'])} dans l'historique, licence {res['licence']}")
     sys.exit(2 if bad else 0)
