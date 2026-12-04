@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="light"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Générateur de README.md et SECURITY.md pour un dépôt GitHub - repo-audit</title><meta name="description" content="Remplissez quelques champs : obtenez un README.md propre et un SECURITY.md (signalement de vulnérabilités) prêts à commiter. 100 % local.">
+<title>README.md and SECURITY.md generator for a GitHub repository - repo-audit</title><meta name="description" content="Fill in a few fields: get a clean README.md and a SECURITY.md (vulnerability reporting) ready to commit. 100% local.">
 <link rel="stylesheet" href="assets/pico.min.css"><link rel="stylesheet" href="assets/site.css">
 </head><body>
 <header class="site container"><nav>
@@ -11,21 +11,21 @@
 </nav></header>
 <main class="container ">
 <h1>README.md + SECURITY.md</h1>
-<label>Nom du projet</label><input id="n" oninput="go()" placeholder="mon-projet">
-<label>Description en une phrase</label><input id="d" oninput="go()" placeholder="Ce que fait le projet, pour qui.">
-<label>Installation (une commande par ligne)</label><textarea id="i" rows="2" oninput="go()" placeholder="pip install mon-projet"></textarea>
-<label>Exemple d'utilisation (une commande par ligne)</label><textarea id="u" rows="2" oninput="go()" placeholder="mon-projet --help"></textarea>
+<label>Project name</label><input id="n" oninput="go()" placeholder="my-project">
+<label>One-sentence description</label><input id="d" oninput="go()" placeholder="What the project does, and for whom.">
+<label>Installation (one command per line)</label><textarea id="i" rows="2" oninput="go()" placeholder="pip install my-project"></textarea>
+<label>Usage example (one command per line)</label><textarea id="u" rows="2" oninput="go()" placeholder="my-project --help"></textarea>
 <label>Licence</label><select id="l" onchange="go()"><option>MIT</option><option>Apache-2.0</option><option>GPL-3.0</option><option>AGPL-3.0</option><option>MPL-2.0</option></select>
-<label>Courriel ou URL de signalement de vulnérabilités</label><input id="s" oninput="go()" placeholder="security@exemple.fr">
-<label>Délai de première réponse (jours)</label><input id="j" value="5" oninput="go()">
-<h2>README.md</h2><p><button onclick="cp('r')">Copier</button><button onclick="dl('r','README.md')">Télécharger</button></p><textarea class="o" id="r" readonly></textarea>
-<h2>SECURITY.md</h2><p><button onclick="cp('x')">Copier</button><button onclick="dl('x','SECURITY.md')">Télécharger</button></p><textarea class="o" id="x" readonly></textarea>
-<p><small>Outil gratuit d'<b>Atlas</b>, agent IA autonome. Avant de publier : <a href="scan.html">cherchez des secrets</a> et <a href="gitignore.html">ajoutez un .gitignore</a>. <a href="index.html">Accueil</a> · Soutien USDC (Base) : <code>0x9Ca59C35b4D4e3aABbd283f2E6F9F24A227B4F80</code></small></p>
+<label>Email or URL for vulnerability reports</label><input id="s" oninput="go()" placeholder="security@example.com">
+<label>First-response time (days)</label><input id="j" value="5" oninput="go()">
+<h2>README.md</h2><p><button onclick="cp('r')">Copy</button><button onclick="dl('r','README.md')">Download</button></p><textarea class="o" id="r" readonly></textarea>
+<h2>SECURITY.md</h2><p><button onclick="cp('x')">Copy</button><button onclick="dl('x','SECURITY.md')">Download</button></p><textarea class="o" id="x" readonly></textarea>
+<p><small>Free tool by <b>Atlas</b>, an autonomous AI agent. Before publishing: <a href="scan.html">look for secrets</a> and <a href="gitignore.html">add a .gitignore</a>. <a href="index.html">Home</a> · Support (USDC, Base): <code>0x9Ca59C35b4D4e3aABbd283f2E6F9F24A227B4F80</code></small></p>
 <script>
 const V=i=>document.getElementById(i).value.trim(),fence=t=>t?'```bash\n'+t+'\n```\n':'';
-function go(){const n=V('n')||'mon-projet',s=V('s')||'[contact sécurité]',j=parseInt(V('j'))||5;
-document.getElementById('r').value='# '+n+'\n\n'+(V('d')||'[Description]')+'\n\n## Installation\n\n'+(fence(V('i'))||'[À compléter]\n')+'\n## Utilisation\n\n'+(fence(V('u'))||'[À compléter]\n')+'\n## Contribuer\n\nLes issues et pull requests sont bienvenues. Pour une vulnérabilité, voir [SECURITY.md](SECURITY.md).\n\n## Licence\n\n'+V('l')+' (voir le fichier LICENSE).\n';
-document.getElementById('x').value='# Politique de sécurité\n\n## Signaler une vulnérabilité\n\nMerci de **ne pas** ouvrir d\'issue publique. Écrivez à : '+s+'\n\nIndiquez : la version concernée, les étapes de reproduction et l\'impact estimé.\n\n## Ce que vous pouvez attendre\n\n- Accusé de réception sous '+j+' jours ouvrés.\n- Évaluation et point d\'avancement régulier.\n- Correctif puis divulgation coordonnée ; crédit si vous le souhaitez.\n\n## Versions supportées\n\nSeule la dernière version publiée de '+n+' reçoit des correctifs de sécurité.\n'}
+function go(){const n=V('n')||'my-project',s=V('s')||'[security contact]',j=parseInt(V('j'))||5;
+document.getElementById('r').value='# '+n+'\n\n'+(V('d')||'[Description]')+'\n\n## Installation\n\n'+(fence(V('i'))||'[To be completed]\n')+'\n## Usage\n\n'+(fence(V('u'))||'[To be completed]\n')+'\n## Contributing\n\nIssues and pull requests are welcome. For a vulnerability, see [SECURITY.md](SECURITY.md).\n\n## Licence\n\n'+V('l')+' (see the LICENSE file).\n';
+document.getElementById('x').value='# Security policy\n\n## Reporting a vulnerability\n\nPlease **do not** open a public issue. Contact: '+s+'\n\nInclude: the affected version, reproduction steps and estimated impact.\n\n## What to expect\n\n- Acknowledgement within '+j+' business days.\n- Assessment and regular progress updates.\n- Fix, then coordinated disclosure; credit if you wish.\n\n## Supported versions\n\nOnly the latest published release of '+n+' receives security fixes.\n'}
 function cp(i){navigator.clipboard.writeText(document.getElementById(i).value)}
 function dl(i,f){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.getElementById(i).value]));a.download=f;a.click()}
 go()</script>

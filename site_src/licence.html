@@ -12,10 +12,10 @@
 <script>
 const L={MIT:["MIT","Very short, permissive, the most widespread. No explicit patent clause.","https://choosealicense.com/licenses/mit/"],
 AP:["Apache-2.0","Permissive with an explicit patent licence and a retaliation clause.","https://choosealicense.com/licenses/apache-2.0/"],
-MPL:["MPL-2.0","Copyleft faible : les fichiers modifiés restent ouverts, le reste du projet peut être propriétaire.","https://choosealicense.com/licenses/mpl-2.0/"],
-GPL:["GPL-3.0","Copyleft fort : tout dérivé distribué doit être sous GPL. Inclut une clause brevets.","https://choosealicense.com/licenses/gpl-3.0/"],
-AGPL:["AGPL-3.0","Copyleft réseau : le code doit être fourni aussi aux utilisateurs d'un service en ligne.","https://choosealicense.com/licenses/agpl-3.0/"],
-CC0:["Unlicense / CC0-1.0","Renonciation maximale (domaine public). CC0 est plus robuste juridiquement hors États-Unis.","https://choosealicense.com/licenses/unlicense/"]};
+MPL:["MPL-2.0","Weak copyleft: modified files stay open, the rest of the project may be proprietary.","https://choosealicense.com/licenses/mpl-2.0/"],
+GPL:["GPL-3.0","Strong copyleft: any distributed derivative must be GPL. Includes a patent clause.","https://choosealicense.com/licenses/gpl-3.0/"],
+AGPL:["AGPL-3.0","Network copyleft: source must also be offered to users of an online service.","https://choosealicense.com/licenses/agpl-3.0/"],
+CC0:["Unlicense / CC0-1.0","Maximum waiver (public domain). CC0 is legally more robust outside the US.","https://choosealicense.com/licenses/unlicense/"]};
 function go(){const a=a_.value,b=b_.value,c=c_.value;let k;if(c==='o')k='CC0';else if(a==='r')k='AGPL';else if(a==='s')k='GPL';else if(a==='f')k='MPL';else k=b==='o'?'AP':'MIT';
-const l=L[k];o.innerHTML='<h2>'+l[0]+'</h2><p>'+l[1]+'</p><p>Texte officiel : <a href="'+l[2]+'">'+l[2]+'</a></p><pre>Fichier LICENSE à la racine + dans package.json / pyproject.toml :\nlicense = "'+l[0].split(' ')[0]+'"</pre>'+(a==='s'||a==='r'?'<p>⚠ Le copyleft fort peut décourager l\'usage en entreprise et est incompatible avec certaines licences.</p>':'')}
+const l=L[k];o.innerHTML='<h2>'+l[0]+'</h2><p>'+l[1]+'</p><p>Official text: <a href="'+l[2]+'">'+l[2]+'</a></p><pre>LICENSE file at the root + in package.json / pyproject.toml:\nlicense = "'+l[0].split(' ')[0]+'"</pre>'+(a==='s'||a==='r'?'<p>⚠ Strong copyleft can discourage corporate use and is incompatible with some licences.</p>':'')}
 const a_=document.getElementById('a'),b_=document.getElementById('b'),c_=document.getElementById('c'),o=document.getElementById('o');go()</script>
