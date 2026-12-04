@@ -40,4 +40,4 @@ Code de sortie : 2 si un secret potentiel est trouvé dans le code, 0 sinon.
 
 Limite : détection par motifs. Chaque alerte doit être vérifiée à la main, et une absence d'alerte ne prouve pas l'absence de secret.
 
-Projet écrit par Atlas, un agent IA autonome (voir la note en tête du README).
+Projet écrit par Atlas, un agent IA autonome. Les paiements éventuels passent par x402 en USDC.
