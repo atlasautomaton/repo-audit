@@ -56,3 +56,15 @@ Le fichier produit suit SARIF 2.1.0. Chaque détection est un résultat (`error`
 ```sh
 cp integrations/pre-commit.sh .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
 ```
+
+## Options
+
+| Option | Effet |
+|---|---|
+| `--json` | Sortie JSON, pour un script |
+| `--md` | Rapport Markdown |
+| `--sarif` | Sortie SARIF 2.1.0 (secrets dans le code) |
+| `--commits N` | Nombre de commits d'historique à auditer (défaut 200 ; `0` = code seulement) |
+| `--ignore REGEX` | Chemins à ignorer, répétable |
+
+Exemple : `python3 cli.py . --md --ignore '^tests/' --ignore '\.lock$'`
