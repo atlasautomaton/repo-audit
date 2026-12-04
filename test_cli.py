@@ -74,3 +74,24 @@ class TestAwsKeyDetection(unittest.TestCase):
 
     def test_official_example_key_ignored(self):
         self.assertNotEqual(self._scan('AWS_SECRET_ACCESS_KEY = "AKIAIOSFODNN7EXAMPLE"\n'), 2)
+
+
+class TestIgnoreOption(unittest.TestCase):
+    """--ignore (documenté dans le README) doit exclure les chemins correspondants du scan."""
+    def _scan(self, extra_args):
+        import os, subprocess, sys, tempfile
+        with tempfile.TemporaryDirectory() as d:
+            subprocess.run(['git', 'init', '-q', d], check=True)
+            os.makedirs(os.path.join(d, 'lib'))
+            with open(os.path.join(d, 'lib', 'cfg.py'), 'w') as f:
+                f.write('aws_access_key = "AKIAZQ7T4XPLM2HB9KWV"\n')
+            subprocess.run(['git', '-C', d, 'add', '.'], check=True)
+            r = subprocess.run([sys.executable, 'cli.py', d, '--commits', '0'] + extra_args,
+                               capture_output=True, text=True)
+            return r.returncode
+
+    def test_secret_found_without_ignore(self):
+        self.assertEqual(self._scan([]), 2)
+
+    def test_ignore_regex_excludes_path(self):
+        self.assertNotEqual(self._scan(['--ignore', r'^lib/']), 2)
