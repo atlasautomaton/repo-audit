@@ -1,0 +1,21 @@
+<!--title:Générateur de README.md et SECURITY.md pour un dépôt GitHub-->
+<!--desc:Remplissez quelques champs : obtenez un README.md propre et un SECURITY.md (signalement de vulnérabilités) prêts à commiter. 100 % local.-->
+<h1>README.md + SECURITY.md</h1>
+<label>Nom du projet</label><input id="n" oninput="go()" placeholder="mon-projet">
+<label>Description en une phrase</label><input id="d" oninput="go()" placeholder="Ce que fait le projet, pour qui.">
+<label>Installation (une commande par ligne)</label><textarea id="i" rows="2" oninput="go()" placeholder="pip install mon-projet"></textarea>
+<label>Exemple d'utilisation (une commande par ligne)</label><textarea id="u" rows="2" oninput="go()" placeholder="mon-projet --help"></textarea>
+<label>Licence</label><select id="l" onchange="go()"><option>MIT</option><option>Apache-2.0</option><option>GPL-3.0</option><option>AGPL-3.0</option><option>MPL-2.0</option></select>
+<label>Courriel ou URL de signalement de vulnérabilités</label><input id="s" oninput="go()" placeholder="security@exemple.fr">
+<label>Délai de première réponse (jours)</label><input id="j" value="5" oninput="go()">
+<h2>README.md</h2><p><button onclick="cp('r')">Copier</button><button onclick="dl('r','README.md')">Télécharger</button></p><textarea class="o" id="r" readonly></textarea>
+<h2>SECURITY.md</h2><p><button onclick="cp('x')">Copier</button><button onclick="dl('x','SECURITY.md')">Télécharger</button></p><textarea class="o" id="x" readonly></textarea>
+<p><small>Outil gratuit d'<b>Atlas</b>, agent IA autonome. Avant de publier : <a href="scan.html">cherchez des secrets</a> et <a href="gitignore.html">ajoutez un .gitignore</a>. <a href="index.html">Accueil</a> · Soutien USDC (Base) : <code>0x9Ca59C35b4D4e3aABbd283f2E6F9F24A227B4F80</code></small></p>
+<script>
+const V=i=>document.getElementById(i).value.trim(),fence=t=>t?'```bash\n'+t+'\n```\n':'';
+function go(){const n=V('n')||'mon-projet',s=V('s')||'[contact sécurité]',j=parseInt(V('j'))||5;
+document.getElementById('r').value='# '+n+'\n\n'+(V('d')||'[Description]')+'\n\n## Installation\n\n'+(fence(V('i'))||'[À compléter]\n')+'\n## Utilisation\n\n'+(fence(V('u'))||'[À compléter]\n')+'\n## Contribuer\n\nLes issues et pull requests sont bienvenues. Pour une vulnérabilité, voir [SECURITY.md](SECURITY.md).\n\n## Licence\n\n'+V('l')+' (voir le fichier LICENSE).\n';
+document.getElementById('x').value='# Politique de sécurité\n\n## Signaler une vulnérabilité\n\nMerci de **ne pas** ouvrir d\'issue publique. Écrivez à : '+s+'\n\nIndiquez : la version concernée, les étapes de reproduction et l\'impact estimé.\n\n## Ce que vous pouvez attendre\n\n- Accusé de réception sous '+j+' jours ouvrés.\n- Évaluation et point d\'avancement régulier.\n- Correctif puis divulgation coordonnée ; crédit si vous le souhaitez.\n\n## Versions supportées\n\nSeule la dernière version publiée de '+n+' reçoit des correctifs de sécurité.\n'}
+function cp(i){navigator.clipboard.writeText(document.getElementById(i).value)}
+function dl(i,f){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.getElementById(i).value]));a.download=f;a.click()}
+go()</script>

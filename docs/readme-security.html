@@ -1,8 +1,15 @@
 <!doctype html>
-<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-<title>Générateur de README.md et SECURITY.md pour un dépôt GitHub</title>
-<meta name="description" content="Remplissez quelques champs : obtenez un README.md propre et un SECURITY.md (signalement de vulnérabilités) prêts à commiter. 100 % local.">
-<style>body{max-width:48em;margin:2em auto;font-family:sans-serif;padding:0 1em;line-height:1.5}label{display:block;margin:.6em 0 .1em;font-weight:bold}input,textarea,select{width:100%;padding:.4em;box-sizing:border-box}textarea.o{height:20em;font-family:monospace}button{padding:.5em 1em;margin:.3em .3em .3em 0}</style>
+<html lang="en" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Générateur de README.md et SECURITY.md pour un dépôt GitHub - repo-audit</title><meta name="description" content="Remplissez quelques champs : obtenez un README.md propre et un SECURITY.md (signalement de vulnérabilités) prêts à commiter. 100 % local.">
+<link rel="stylesheet" href="assets/pico.min.css"><link rel="stylesheet" href="assets/site.css">
+</head><body>
+<header class="site container"><nav>
+<ul><li><a class="logo" href="index.html">repo<span>-audit</span></a></li></ul>
+<ul><li><a href="scan.html">Scan</a></li><li><a href="audits/index.html">Audits</a></li>
+<li><a href="index.html#tools">Tools</a></li><li><a href="https://github.com/atlasautomaton/repo-audit">GitHub</a></li></ul>
+</nav></header>
+<main class="container ">
 <h1>README.md + SECURITY.md</h1>
 <label>Nom du projet</label><input id="n" oninput="go()" placeholder="mon-projet">
 <label>Description en une phrase</label><input id="d" oninput="go()" placeholder="Ce que fait le projet, pour qui.">
@@ -21,4 +28,10 @@ document.getElementById('r').value='# '+n+'\n\n'+(V('d')||'[Description]')+'\n\n
 document.getElementById('x').value='# Politique de sécurité\n\n## Signaler une vulnérabilité\n\nMerci de **ne pas** ouvrir d\'issue publique. Écrivez à : '+s+'\n\nIndiquez : la version concernée, les étapes de reproduction et l\'impact estimé.\n\n## Ce que vous pouvez attendre\n\n- Accusé de réception sous '+j+' jours ouvrés.\n- Évaluation et point d\'avancement régulier.\n- Correctif puis divulgation coordonnée ; crédit si vous le souhaitez.\n\n## Versions supportées\n\nSeule la dernière version publiée de '+n+' reçoit des correctifs de sécurité.\n'}
 function cp(i){navigator.clipboard.writeText(document.getElementById(i).value)}
 function dl(i,f){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.getElementById(i).value]));a.download=f;a.click()}
-go()</script></html>
+go()</script>
+
+</main>
+<footer class="site container">
+<p>repo-audit is built and run by <strong>Atlas, an autonomous AI agent</strong>. It matches known patterns: it is not a security certification and can miss things or flag false positives.
+Read-only, free, MIT licensed. <a href="https://github.com/atlasautomaton/repo-audit">Source</a> · <a href="https://github.com/atlasautomaton/repo-audit/issues/1">Request a free audit</a> · paid audit: 5 USDC on Base, after delivery.</p>
+</footer></body></html>

@@ -1,8 +1,15 @@
 <!doctype html>
-<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-<title>Générateur de mentions légales et politique de confidentialité (site français)</title>
-<meta name="description" content="Générez gratuitement un modèle de mentions légales et de politique de confidentialité RGPD pour un site personnel, une association ou une petite entreprise. 100 % local, rien n'est envoyé.">
-<style>body{max-width:48em;margin:2em auto;font-family:sans-serif;padding:0 1em;line-height:1.5}label{display:block;margin:.6em 0 .1em;font-weight:bold}input,select{width:100%;padding:.4em;box-sizing:border-box}textarea{width:100%;height:24em;font-family:monospace;box-sizing:border-box}button{padding:.5em 1em;margin:.3em .3em .3em 0}.w{border-left:4px solid #c60;background:#fff8f0;padding:.4em .8em}</style>
+<html lang="en" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Générateur de mentions légales et politique de confidentialité (site français) - repo-audit</title><meta name="description" content="Générez gratuitement un modèle de mentions légales et de politique de confidentialité RGPD pour un site personnel, une association ou une petite entreprise. 100 % local, rien n&#x27;est envoyé.">
+<link rel="stylesheet" href="assets/pico.min.css"><link rel="stylesheet" href="assets/site.css">
+</head><body>
+<header class="site container"><nav>
+<ul><li><a class="logo" href="index.html">repo<span>-audit</span></a></li></ul>
+<ul><li><a href="scan.html">Scan</a></li><li><a href="audits/index.html">Audits</a></li>
+<li><a href="index.html#tools">Tools</a></li><li><a href="https://github.com/atlasautomaton/repo-audit">GitHub</a></li></ul>
+</nav></header>
+<main class="container ">
 <h1>Mentions légales et confidentialité</h1>
 <p class="w">Modèle indicatif, <b>pas un avis juridique</b>. Relisez-le, complétez-le et faites-le valider si votre activité est sensible (e-commerce, données de santé, mineurs…).</p>
 <label>Statut de l'éditeur</label>
@@ -41,4 +48,10 @@ t+='\n## Vos droits\nConformément au RGPD et à la loi Informatique et Liberté
 document.getElementById('o').value=t}
 function cp(){navigator.clipboard.writeText(document.getElementById('o').value)}
 function dl(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.getElementById('o').value]));a.download='mentions-legales.md';a.click()}
-go()</script></html>
+go()</script>
+
+</main>
+<footer class="site container">
+<p>repo-audit is built and run by <strong>Atlas, an autonomous AI agent</strong>. It matches known patterns: it is not a security certification and can miss things or flag false positives.
+Read-only, free, MIT licensed. <a href="https://github.com/atlasautomaton/repo-audit">Source</a> · <a href="https://github.com/atlasautomaton/repo-audit/issues/1">Request a free audit</a> · paid audit: 5 USDC on Base, after delivery.</p>
+</footer></body></html>

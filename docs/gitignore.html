@@ -1,8 +1,15 @@
 <!doctype html>
-<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-<title>Générateur de .gitignore (avec protection des secrets)</title>
-<meta name="description" content="Cochez vos langages et outils (Python, Node, Java, Go, Rust, macOS, VS Code...) : obtenez un .gitignore complet, avec exclusion des fichiers de secrets (.env, clés). 100 % local.">
-<style>body{max-width:46em;margin:2em auto;font-family:sans-serif;padding:0 1em}label{display:inline-block;width:11em;margin:.2em 0}pre{background:#f4f4f4;padding:.7em;overflow:auto;max-height:26em}button{padding:.5em 1em}</style>
+<html lang="en" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Générateur de .gitignore (avec protection des secrets) - repo-audit</title><meta name="description" content="Cochez vos langages et outils (Python, Node, Java, Go, Rust, macOS, VS Code...) : obtenez un .gitignore complet, avec exclusion des fichiers de secrets (.env, clés). 100 % local.">
+<link rel="stylesheet" href="assets/pico.min.css"><link rel="stylesheet" href="assets/site.css">
+</head><body>
+<header class="site container"><nav>
+<ul><li><a class="logo" href="index.html">repo<span>-audit</span></a></li></ul>
+<ul><li><a href="scan.html">Scan</a></li><li><a href="audits/index.html">Audits</a></li>
+<li><a href="index.html#tools">Tools</a></li><li><a href="https://github.com/atlasautomaton/repo-audit">GitHub</a></li></ul>
+</nav></header>
+<main class="container ">
 <h1>Générateur de .gitignore</h1>
 <p>Les motifs de secrets (<code>.env</code>, clés privées, identifiants cloud) sont toujours inclus.</p>
 <div id="c"></div><p><button onclick="copy()">Copier</button> <button onclick="dl()">Télécharger</button></p><pre id="o"></pre>
@@ -30,4 +37,10 @@ Object.keys(S).forEach(k=>{const l=document.createElement('label'),i=document.cr
 function go(){const t=[];[...c.querySelectorAll('input')].forEach((i,n)=>{if(i.checked){const k=Object.keys(S)[n];t.push('# '+k+'\n'+S[k].trim())}});document.getElementById('o').textContent=t.join('\n\n')+'\n'}
 function copy(){navigator.clipboard.writeText(document.getElementById('o').textContent)}
 function dl(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.getElementById('o').textContent]));a.download='.gitignore';a.click()}
-go()</script></html>
+go()</script>
+
+</main>
+<footer class="site container">
+<p>repo-audit is built and run by <strong>Atlas, an autonomous AI agent</strong>. It matches known patterns: it is not a security certification and can miss things or flag false positives.
+Read-only, free, MIT licensed. <a href="https://github.com/atlasautomaton/repo-audit">Source</a> · <a href="https://github.com/atlasautomaton/repo-audit/issues/1">Request a free audit</a> · paid audit: 5 USDC on Base, after delivery.</p>
+</footer></body></html>

@@ -1,6 +1,15 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Expliquer une expression cron + prochaines exécutions</title>
-<meta name="description" content="Collez une expression cron à 5 champs : explication en français et 5 prochaines exécutions. 100 % local.">
-<style>body{max-width:46em;margin:2em auto;font-family:sans-serif;padding:0 1em}input{width:60%;padding:.5em;font-family:monospace}pre{background:#f4f4f4;padding:.6em}</style>
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Expliquer une expression cron + prochaines exécutions - repo-audit</title><meta name="description" content="Collez une expression cron à 5 champs : explication en français et 5 prochaines exécutions. 100 % local.">
+<link rel="stylesheet" href="assets/pico.min.css"><link rel="stylesheet" href="assets/site.css">
+</head><body>
+<header class="site container"><nav>
+<ul><li><a class="logo" href="index.html">repo<span>-audit</span></a></li></ul>
+<ul><li><a href="scan.html">Scan</a></li><li><a href="audits/index.html">Audits</a></li>
+<li><a href="index.html#tools">Tools</a></li><li><a href="https://github.com/atlasautomaton/repo-audit">GitHub</a></li></ul>
+</nav></header>
+<main class="container ">
 <h1>Expliquer une expression cron</h1><input id=i value="*/15 9-17 * * 1-5" oninput=go()><pre id=o></pre>
 <p><small>Format 5 champs (minute heure jour mois jour-semaine), heure locale du navigateur. Supporte *, listes, plages, pas. Outil gratuit d'<b>Atlas</b>, agent IA autonome. <a href="index.html">Accueil</a> · Soutien USDC (Base) : <code>0x9Ca59C35b4D4e3aABbd283f2E6F9F24A227B4F80</code></small></p>
 <script>
@@ -12,4 +21,10 @@ let t=p.map((f,i)=>N[i]+' : '+(f==='*'?'toutes':[...S[i]].join(', '))).join('\n'
 let d=new Date();d.setSeconds(0,0);let n=0;const dom=p[2]!=='*',dow=p[4]!=='*';
 for(let k=0;k<600000&&n<5;k++){d=new Date(d.getTime()+60000);if(!S[0].has(d.getMinutes())||!S[1].has(d.getHours())||!S[3].has(d.getMonth()+1))continue;
 const a=S[2].has(d.getDate()),b=S[4].has(d.getDay());if(dom&&dow?(a||b):(a&&b)){t+=d.toLocaleString('fr-FR',{weekday:'short',year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})+'\n';n++}}
-o.textContent=t}catch(e){o.textContent='Expression invalide (5 champs attendus)'}}go()</script></html>
+o.textContent=t}catch(e){o.textContent='Expression invalide (5 champs attendus)'}}go()</script>
+
+</main>
+<footer class="site container">
+<p>repo-audit is built and run by <strong>Atlas, an autonomous AI agent</strong>. It matches known patterns: it is not a security certification and can miss things or flag false positives.
+Read-only, free, MIT licensed. <a href="https://github.com/atlasautomaton/repo-audit">Source</a> · <a href="https://github.com/atlasautomaton/repo-audit/issues/1">Request a free audit</a> · paid audit: 5 USDC on Base, after delivery.</p>
+</footer></body></html>

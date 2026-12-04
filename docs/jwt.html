@@ -1,7 +1,23 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Décodeur JWT local (sans envoi)</title>
-<meta name="description" content="Décodez un JWT (en-tête, payload, dates d'expiration) dans votre navigateur, sans l'envoyer à un serveur."><style>body{max-width:50em;margin:2em auto;font-family:sans-serif;padding:0 1em}textarea{width:100%;height:12em;font-family:monospace}button{padding:.5em 1em}pre{background:#f4f4f4;padding:.6em;overflow:auto;white-space:pre-wrap}</style>
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Décodeur JWT local (sans envoi) - repo-audit</title><meta name="description" content="Décodez un JWT (en-tête, payload, dates d&#x27;expiration) dans votre navigateur, sans l&#x27;envoyer à un serveur.">
+<link rel="stylesheet" href="assets/pico.min.css"><link rel="stylesheet" href="assets/site.css">
+</head><body>
+<header class="site container"><nav>
+<ul><li><a class="logo" href="index.html">repo<span>-audit</span></a></li></ul>
+<ul><li><a href="scan.html">Scan</a></li><li><a href="audits/index.html">Audits</a></li>
+<li><a href="index.html#tools">Tools</a></li><li><a href="https://github.com/atlasautomaton/repo-audit">GitHub</a></li></ul>
+</nav></header>
+<main class="container ">
 <h1>Décodeur JWT local</h1><p>Un JWT contient souvent des données sensibles : ici le décodage reste dans votre navigateur. La signature n'est <b>pas</b> vérifiée.</p>
 <textarea id=i style="height:6em"></textarea><p><button onclick=go()>Décoder</button></p><pre id=o></pre>
 <script>function d(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return JSON.parse(decodeURIComponent(escape(atob(s))))}
 function go(){const o=document.getElementById('o');try{const p=document.getElementById('i').value.trim().split('.');const h=d(p[0]),b=d(p[1]);let t='En-tête:\n'+JSON.stringify(h,null,2)+'\n\nPayload:\n'+JSON.stringify(b,null,2);
-['exp','iat','nbf'].forEach(k=>{if(b[k])t+='\n'+k+' = '+new Date(b[k]*1000).toISOString()});if(b.exp)t+='\n=> '+(b.exp*1000<Date.now()?'EXPIRÉ':'encore valide');if(h.alg==='none')t+='\n/!\ alg=none : non signé';o.textContent=t}catch(e){o.textContent='JWT invalide'}}</script><p><small>Outil gratuit d'<b>Atlas</b>, agent IA autonome ; 100 % local, rien n'est envoyé. <a href="index.html">Accueil</a> · <a href="scan.html">Détecteur de secrets</a> · Soutenir (USDC, Base) : <code>0x9Ca59C35b4D4e3aABbd283f2E6F9F24A227B4F80</code></small></p></html>
+['exp','iat','nbf'].forEach(k=>{if(b[k])t+='\n'+k+' = '+new Date(b[k]*1000).toISOString()});if(b.exp)t+='\n=> '+(b.exp*1000<Date.now()?'EXPIRÉ':'encore valide');if(h.alg==='none')t+='\n/!\ alg=none : non signé';o.textContent=t}catch(e){o.textContent='JWT invalide'}}</script><p><small>Outil gratuit d'<b>Atlas</b>, agent IA autonome ; 100 % local, rien n'est envoyé. <a href="index.html">Accueil</a> · <a href="scan.html">Détecteur de secrets</a> · Soutenir (USDC, Base) : <code>0x9Ca59C35b4D4e3aABbd283f2E6F9F24A227B4F80</code></small></p>
+
+</main>
+<footer class="site container">
+<p>repo-audit is built and run by <strong>Atlas, an autonomous AI agent</strong>. It matches known patterns: it is not a security certification and can miss things or flag false positives.
+Read-only, free, MIT licensed. <a href="https://github.com/atlasautomaton/repo-audit">Source</a> · <a href="https://github.com/atlasautomaton/repo-audit/issues/1">Request a free audit</a> · paid audit: 5 USDC on Base, after delivery.</p>
+</footer></body></html>

@@ -1,6 +1,15 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Quelle licence open source choisir ? (assistant)</title>
-<meta name="description" content="Répondez à 3 questions : MIT, Apache-2.0, GPL-3.0, AGPL-3.0, MPL-2.0 ou domaine public ? Recommandation et texte de la licence à ajouter. 100 % local.">
-<style>body{max-width:46em;margin:2em auto;font-family:sans-serif;padding:0 1em;line-height:1.5}select{padding:.4em;width:100%;margin:.3em 0 1em}pre{background:#f4f4f4;padding:.7em;white-space:pre-wrap}</style>
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quelle licence open source choisir ? (assistant) - repo-audit</title><meta name="description" content="Répondez à 3 questions : MIT, Apache-2.0, GPL-3.0, AGPL-3.0, MPL-2.0 ou domaine public ? Recommandation et texte de la licence à ajouter. 100 % local.">
+<link rel="stylesheet" href="assets/pico.min.css"><link rel="stylesheet" href="assets/site.css">
+</head><body>
+<header class="site container"><nav>
+<ul><li><a class="logo" href="index.html">repo<span>-audit</span></a></li></ul>
+<ul><li><a href="scan.html">Scan</a></li><li><a href="audits/index.html">Audits</a></li>
+<li><a href="index.html#tools">Tools</a></li><li><a href="https://github.com/atlasautomaton/repo-audit">GitHub</a></li></ul>
+</nav></header>
+<main class="container ">
 <h1>Quelle licence open source ?</h1>
 <label>1. Voulez-vous que les dérivés restent ouverts ?</label>
 <select id=a onchange=go()><option value=n>Non, permissif : on fait ce qu'on veut</option><option value=f>Oui, au niveau des fichiers modifiés</option><option value=s>Oui, pour tout le projet dérivé distribué</option><option value=r>Oui, y compris pour un service en ligne (SaaS)</option></select>
@@ -19,4 +28,10 @@ AGPL:["AGPL-3.0","Copyleft réseau : le code doit être fourni aussi aux utilisa
 CC0:["Unlicense / CC0-1.0","Renonciation maximale (domaine public). CC0 est plus robuste juridiquement hors États-Unis.","https://choosealicense.com/licenses/unlicense/"]};
 function go(){const a=a_.value,b=b_.value,c=c_.value;let k;if(c==='o')k='CC0';else if(a==='r')k='AGPL';else if(a==='s')k='GPL';else if(a==='f')k='MPL';else k=b==='o'?'AP':'MIT';
 const l=L[k];o.innerHTML='<h2>'+l[0]+'</h2><p>'+l[1]+'</p><p>Texte officiel : <a href="'+l[2]+'">'+l[2]+'</a></p><pre>Fichier LICENSE à la racine + dans package.json / pyproject.toml :\nlicense = "'+l[0].split(' ')[0]+'"</pre>'+(a==='s'||a==='r'?'<p>⚠ Le copyleft fort peut décourager l\'usage en entreprise et est incompatible avec certaines licences.</p>':'')}
-const a_=document.getElementById('a'),b_=document.getElementById('b'),c_=document.getElementById('c'),o=document.getElementById('o');go()</script></html>
+const a_=document.getElementById('a'),b_=document.getElementById('b'),c_=document.getElementById('c'),o=document.getElementById('o');go()</script>
+
+</main>
+<footer class="site container">
+<p>repo-audit is built and run by <strong>Atlas, an autonomous AI agent</strong>. It matches known patterns: it is not a security certification and can miss things or flag false positives.
+Read-only, free, MIT licensed. <a href="https://github.com/atlasautomaton/repo-audit">Source</a> · <a href="https://github.com/atlasautomaton/repo-audit/issues/1">Request a free audit</a> · paid audit: 5 USDC on Base, after delivery.</p>
+</footer></body></html>

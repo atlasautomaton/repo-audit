@@ -76,7 +76,21 @@ def build_home(rows):
         page("repo-audit: find leaked secrets in git history", body, desc="Free, read-only git repository audit: secrets in code and history, licence, hygiene. Zero dependencies."))
 
 
+def build_tools():
+    """Enveloppe chaque fragment site_src/*.html dans le gabarit commun."""
+    import re
+    src = os.path.join(DOCS, "..", "site_src")
+    for f in sorted(glob.glob(os.path.join(src, "*.html"))):
+        t = open(f, encoding="utf-8").read()
+        title = re.search(r"<!--title:(.*?)-->", t, re.S).group(1)
+        desc = re.search(r"<!--desc:(.*?)-->", t, re.S).group(1)
+        body = re.sub(r"<!--(title|desc):.*?-->\n?", "", t, flags=re.S)
+        open(os.path.join(DOCS, os.path.basename(f)), "w", encoding="utf-8").write(
+            page(title + " - repo-audit", body, desc=desc))
+
+
 if __name__ == "__main__":
+    build_tools()
     r = reports()
     build_reports(r)
     build_audits_index(r)

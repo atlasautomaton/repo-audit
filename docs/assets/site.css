@@ -19,3 +19,6 @@ header.site .logo span{color:var(--pico-primary)}
 .report h1{font-size:1.8rem}.report h2{font-size:1.3rem;margin-top:2rem}
 .report li{margin-bottom:.2rem}
 footer.site{margin-top:3rem;padding:1.5rem 0;border-top:1px solid var(--pico-muted-border-color);font-size:.85rem;color:var(--pico-muted-color)}
+.f{border-left:4px solid #c0262d;padding:.3rem .8rem;margin:.5rem 0;background:rgba(192,38,45,.08)}
+.ok{border-left:4px solid #1a7f37;padding:.3rem .8rem;margin:.5rem 0;background:rgba(26,127,55,.08)}
+textarea{font-family:ui-monospace,monospace}

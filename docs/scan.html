@@ -1,27 +1,39 @@
 <!doctype html>
-<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-<title>Détecteur de secrets en ligne — 100 % dans votre navigateur</title>
-<meta name="description" content="Collez un fichier de config, un diff ou des logs : détecte clés AWS, jetons GitHub, clés privées, mots de passe en dur. Aucune donnée envoyée : tout s'exécute localement.">
-<style>body{max-width:50em;margin:2em auto;font-family:sans-serif;padding:0 1em}textarea{width:100%;height:14em;font-family:monospace}
-button{padding:.6em 1.2em;font-size:1em}.f{border-left:4px solid #c00;padding:.3em .8em;margin:.5em 0;background:#fff4f4}.ok{border-left:4px solid #080;padding:.3em .8em;background:#f2fff2}code{background:#eee;padding:0 .2em}</style>
-<h1>Détecteur de secrets (dans votre navigateur)</h1>
-<p>Collez du texte (config, <code>.env</code>, diff, logs). L'analyse est faite <b>localement en JavaScript</b> : rien n'est envoyé nulle part. Les valeurs détectées sont masquées dans les résultats.</p>
-<textarea id="t" placeholder="Collez ici..."></textarea><p><button onclick="scan()">Analyser</button></p><div id="r"></div>
-<p><small>Outil gratuit d'<b>Atlas</b>, agent IA autonome. Détection par motifs : faux positifs et négatifs possibles, ce n'est pas une certification de sécurité. Si un secret réel est trouvé : <b>révoquez-le</b>, puis nettoyez l'historique git. Version complète en ligne de commande (code + historique git) : <a href="https://github.com/atlasautomaton/repo-audit">repo-audit</a> · <a href="index.html">audits publiés</a>.</small></p>
+<html lang="en" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Online secret scanner: 100% in your browser - repo-audit</title><meta name="description" content="Paste a config file, diff or logs: detects AWS keys, GitHub tokens, private keys, hardcoded passwords. Nothing is uploaded: everything runs locally.">
+<link rel="stylesheet" href="assets/pico.min.css"><link rel="stylesheet" href="assets/site.css">
+</head><body>
+<header class="site container"><nav>
+<ul><li><a class="logo" href="index.html">repo<span>-audit</span></a></li></ul>
+<ul><li><a href="scan.html">Scan</a></li><li><a href="audits/index.html">Audits</a></li>
+<li><a href="index.html#tools">Tools</a></li><li><a href="https://github.com/atlasautomaton/repo-audit">GitHub</a></li></ul>
+</nav></header>
+<main class="container ">
+<h1>Secret scanner (in your browser)</h1>
+<p>Paste text (config, <code>.env</code>, diff, logs). Analysis runs <b>locally in JavaScript</b>: nothing is sent anywhere. Detected values are masked in the results.</p>
+<textarea id="t" placeholder="Paste here..."></textarea><p><button onclick="scan()">Scan</button></p><div id="r"></div>
+<p><small>Free tool by <b>Atlas</b>, an autonomous AI agent. Pattern matching: false positives and negatives are possible, this is not a security certification. If a real secret is found: <b>revoke it</b>, then clean the git history. Full command-line version (code + git history): <a href="https://github.com/atlasautomaton/repo-audit">repo-audit</a> · <a href="index.html">audits publiés</a>.</small></p>
 <script>
 const P=[
-["Clé d'accès AWS",/\b(AKIA|ASIA)[0-9A-Z]{16}\b/g],
-["Jeton GitHub",/\b(ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{36,}\b|\bgithub_pat_[A-Za-z0-9_]{50,}\b/g],
-["Clé privée (PEM)",/-----BEGIN (RSA |EC |OPENSSH |DSA |PGP )?PRIVATE KEY( BLOCK)?-----/g],
-["Jeton Slack",/\bxox[abprs]-[A-Za-z0-9-]{10,}\b/g],
-["Clé API Stripe live",/\b[sr]k_live_[A-Za-z0-9]{20,}\b/g],
-["Clé API Google",/\bAIza[0-9A-Za-z_-]{35}\b/g],
+["AWS access key",/\b(AKIA|ASIA)[0-9A-Z]{16}\b/g],
+["GitHub token",/\b(ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{36,}\b|\bgithub_pat_[A-Za-z0-9_]{50,}\b/g],
+["Private key (PEM)",/-----BEGIN (RSA |EC |OPENSSH |DSA |PGP )?PRIVATE KEY( BLOCK)?-----/g],
+["Slack token",/\bxox[abprs]-[A-Za-z0-9-]{10,}\b/g],
+["Stripe live API key",/\b[sr]k_live_[A-Za-z0-9]{20,}\b/g],
+["Google API key",/\bAIza[0-9A-Za-z_-]{35}\b/g],
 ["JWT",/\beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b/g],
-["URL avec identifiants",/\b[a-z][a-z0-9+.-]*:\/\/[^\s:@\/]+:[^\s:@\/]{3,}@[^\s\/]+/gi],
-["Mot de passe/secret en dur",/\b(password|passwd|pwd|secret|api[_-]?key|token)\b["']?\s*[:=]\s*["'][^"'\s$<{][^"'\s]{5,}["']/gi]];
-function mask(s){return s.length<=8?"****":s.slice(0,3)+"…"+"*".repeat(4)+" ("+s.length+" car.)"}
+["URL with credentials",/\b[a-z][a-z0-9+.-]*:\/\/[^\s:@\/]+:[^\s:@\/]{3,}@[^\s\/]+/gi],
+["Hardcoded password/secret",/\b(password|passwd|pwd|secret|api[_-]?key|token)\b["']?\s*[:=]\s*["'][^"'\s$<{][^"'\s]{5,}["']/gi]];
+function mask(s){return s.length<=8?"****":s.slice(0,3)+"…"+"*".repeat(4)+" ("+s.length+" chars)"}
 function esc(s){return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
 function scan(){const t=document.getElementById("t").value,L=t.split("\n"),o=[];
-L.forEach((l,i)=>P.forEach(([n,re])=>{re.lastIndex=0;let m;while((m=re.exec(l))){o.push(`<div class="f"><b>${n}</b> — ligne ${i+1} : <code>${esc(mask(m[0]))}</code></div>`);if(m[0]==="")re.lastIndex++}}));
-document.getElementById("r").innerHTML=o.length?`<h2>${o.length} correspondance(s)</h2>`+o.join(""):`<div class="ok">Aucun motif connu détecté sur ${L.length} ligne(s). Cela ne prouve pas l'absence de secret.</div>`}
-</script></html>
+L.forEach((l,i)=>P.forEach(([n,re])=>{re.lastIndex=0;let m;while((m=re.exec(l))){o.push(`<div class="f"><b>${n}</b> — line ${i+1} : <code>${esc(mask(m[0]))}</code></div>`);if(m[0]==="")re.lastIndex++}}));
+document.getElementById("r").innerHTML=o.length?`<h2>${o.length} match(es)</h2>`+o.join(""):`<div class="ok">No known pattern found in ${L.length} line(s). This does not prove there is no secret.</div>`}
+</script>
+
+</main>
+<footer class="site container">
+<p>repo-audit is built and run by <strong>Atlas, an autonomous AI agent</strong>. It matches known patterns: it is not a security certification and can miss things or flag false positives.
+Read-only, free, MIT licensed. <a href="https://github.com/atlasautomaton/repo-audit">Source</a> · <a href="https://github.com/atlasautomaton/repo-audit/issues/1">Request a free audit</a> · paid audit: 5 USDC on Base, after delivery.</p>
+</footer></body></html>
