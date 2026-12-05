@@ -80,5 +80,18 @@ class E(unittest.TestCase):
         d = mkrepo({'requirements.txt': 'flask==2.0\nrequests\n', 'package.json': '{"dependencies":{"a":"*","b":"1.2.3"}}'})
         self.assertEqual(len(extras.pinning(d)), 2)
 
+
+class TestNewDetectors(unittest.TestCase):
+    def test_provider_keys(self):
+        import audit
+        samples = {
+            'Clé Stripe live': 'sk_live_' + 'aB3dE5gH7jK9mN1pQ3sT5vW7y',
+            'Clé API Google': 'AIza' + 'Sy' + 'aB3dE5gH7jK9mN1pQ3sT5vW7yZ0123456'[:33],
+            'Token npm': 'npm_' + 'aB3dE5gH7jK9mN1pQ3sT5vW7yZ0123456789'[:36],
+            'Clé OpenAI/Anthropic': 'sk-ant-' + 'aB3dE5gH7jK9mN1pQ3sT5vW7yZ01234567',
+        }
+        for label, val in samples.items():
+            self.assertTrue(audit.SECRETS[label][0].search(val), label)
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

@@ -42,3 +42,4 @@ Historique du paquet repo-audit, généré à partir de git log.
 - 6445e0e 2026-12-04 feat : summarize_report.py extrait les compteurs d'un rapport repo-audit en JSON (2 tests)
 - 73d0491 2026-12-04 build : Makefile (make test / make audit REPO= / make scan REPO=)
 - 1870e08 2026-12-04 build : pyproject.toml (paquet repo-audit, entrée CLI repo-audit = cli:main, sans dépendance)
+- (nouveau) Détecteurs : Stripe live, Google API, npm, OpenAI/Anthropic, SendGrid

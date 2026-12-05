@@ -14,6 +14,11 @@ SECRETS = {
     'Clé privée PEM': (re.compile(r'-----BEGIN (RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----'), 'haute'),
     'Token GitHub': (re.compile(r'\bgh[pousr]_[A-Za-z0-9]{36}\b'), 'haute'),
     'Token Slack': (re.compile(r'\bxox[baprs]-[A-Za-z0-9-]{10,}\b'), 'haute'),
+    'Clé Stripe live': (re.compile(r'\b[sr]k_live_[0-9A-Za-z]{24,}\b'), 'haute'),
+    'Clé API Google': (re.compile(r'\bAIza[0-9A-Za-z_-]{35}\b'), 'haute'),
+    'Token npm': (re.compile(r'\bnpm_[A-Za-z0-9]{36}\b'), 'haute'),
+    'Clé OpenAI/Anthropic': (re.compile(r'\bsk-(?:ant-|proj-)[A-Za-z0-9_-]{32,}\b'), 'haute'),
+    'Clé SendGrid': (re.compile(r'\bSG\.[A-Za-z0-9_-]{22}\.[A-Za-z0-9_-]{43}\b'), 'haute'),
     'Clé hex 64 (possible clé privée)': (re.compile(r'(?i)(?:private[_-]?key|priv[_-]?key|secret)\w*["\']?\s*[:=]\s*["\']?(?:0x)?([a-f0-9]{64})\b'), 'moyenne'),
     'Affectation de secret': (re.compile(r'(?i)\b(api[_-]?key|secret|password|passwd|token)\b["\']?\s*[:=]\s*["\']([^"\'\s]{8,})["\']'), 'moyenne'),
 }
