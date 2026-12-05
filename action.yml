@@ -11,6 +11,9 @@ inputs:
   sarif:
     description: 'Écrire repo-audit.sarif et le téléverser vers GitHub Code Scanning (nécessite permissions: security-events: write)'
     default: 'false'
+  baseline:
+    description: 'Chemin d un fichier baseline (créé avec repo-audit --write-baseline) : seules les nouvelles alertes font échouer'
+    default: ''
 outputs:
   sarif-file:
     description: 'Chemin du fichier SARIF (vide si sarif=false)'
@@ -26,11 +29,13 @@ runs:
       run: |
         pip install --quiet "git+https://github.com/atlasautomaton/repo-audit@main"
         set +e
-        repo-audit . > repo-audit-report.md
+        BL=""
+        if [ -n "${{ inputs.baseline }}" ]; then BL="--baseline ${{ inputs.baseline }}"; fi
+        repo-audit . $BL > repo-audit-report.md
         code=$?
         cat repo-audit-report.md >> "$GITHUB_STEP_SUMMARY"
         if [ "${{ inputs.sarif }}" = "true" ]; then
-          repo-audit . --sarif > repo-audit.sarif
+          repo-audit . $BL --sarif > repo-audit.sarif
           echo "sarif-file=repo-audit.sarif" >> "$GITHUB_OUTPUT"
         else
           echo "sarif-file=" >> "$GITHUB_OUTPUT"
