@@ -45,3 +45,4 @@ Historique du paquet repo-audit, généré à partir de git log.
 - (nouveau) Détecteurs : Stripe live, Google API, npm, OpenAI/Anthropic, SendGrid
 - 2026-12-05 CLI : --write-baseline / --baseline pour n'échouer que sur les nouvelles alertes (adoption sur un dépôt existant)
 - 2026-12-05 Action : entrée `baseline` (utilise --baseline en CI)
+- 2026-12-05 Baseline : couvre aussi les alertes de l historique git

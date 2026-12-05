@@ -5,6 +5,8 @@ import argparse, hashlib, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import audit, history, extras
 
+def hfp(h): return 'h' + hashlib.sha256(f'{h[0]}|{h[2]}|{h[3]}'.encode()).hexdigest()[:15]
+
 def main():
     ap = argparse.ArgumentParser(description="Audit de dépôt en lecture seule")
     ap.add_argument('repo'); ap.add_argument('--json', action='store_true'); ap.add_argument('--md', action='store_true', help='rapport Markdown'); ap.add_argument('--commits', type=int, default=200)
@@ -28,14 +30,15 @@ def main():
                         cur.append({'type': label, 'confiance': conf, 'fichier': rel, 'ligne': i, 'faible_confiance': low,
                                     'empreinte': hashlib.sha256(f'{label}|{rel}|{line.strip()}'.encode()).hexdigest()[:16]})
         except OSError: pass
+    hist = history.scan(repo, a.commits) if os.path.isdir(os.path.join(repo, '.git')) else []
     if a.write_baseline:
-        fp = sorted({c['empreinte'] for c in cur if not c['faible_confiance']})
+        fp = sorted({c['empreinte'] for c in cur if not c['faible_confiance']} | {hfp(h) for h in hist if not h[5]})
         with open(a.write_baseline, 'w') as fh: json.dump({'version': 1, 'empreintes': fp}, fh, indent=2)
         print(f"Baseline écrite : {len(fp)} alerte(s) dans {a.write_baseline}"); sys.exit(0)
     if a.baseline:
         known = set(json.load(open(a.baseline)).get('empreintes', []))
         cur = [c for c in cur if c['empreinte'] not in known]
-    hist = history.scan(repo, a.commits) if os.path.isdir(os.path.join(repo, '.git')) else []
+        hist = [h for h in hist if hfp(h) not in known]
     lic = extras.licence(repo)
     res = {'depot': os.path.basename(repo), 'fichiers': len(files), 'licence': lic[1], 'epinglage': extras.pinning(repo),
            'secrets_code': [c for c in cur if not c['faible_confiance']],

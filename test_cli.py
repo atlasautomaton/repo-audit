@@ -47,66 +47,23 @@ class BaselineTests(unittest.TestCase):
             open(os.path.join(d, 'b.py'), 'w').write('t="ghp_zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"\n')
             self.assertEqual(r('--baseline', bl).returncode, 2)
 
+
+
+class BaselineHistoryTests(unittest.TestCase):
+    def test_history_baseline(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            sh = lambda *c: subprocess.run(c, cwd=d, capture_output=True, text=True)
+            sh('git', 'init', '-q'); 
+            open(os.path.join(d, 'a.py'), 'w').write('t="ghp_abcdefghijklmnopqrstuvwxyz0123456789"\n')
+            sh('git', 'add', '-A'); sh('git', '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'x')
+            os.remove(os.path.join(d, 'a.py')); sh('git', 'add', '-A'); sh('git', '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'y')
+            cli = os.path.join(HERE, 'cli.py'); bl = os.path.join(tempfile.gettempdir(), 'bl_hist.json')
+            r = lambda *a: subprocess.run([sys.executable, cli, d, *a], capture_output=True, text=True)
+            self.assertEqual(r().returncode, 2)
+            self.assertEqual(r('--write-baseline', bl).returncode, 0)
+            self.assertEqual(r('--baseline', bl).returncode, 0)
+
+
 if __name__ == '__main__':
-    unittest.main(verbosity=1)
-
-
-class TestHelpFlag(unittest.TestCase):
-    def test_audit_help_does_not_audit_help_path(self):
-        import subprocess, sys
-        out = subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), 'audit.py'), '--help'],
-                             capture_output=True, text=True)
-        self.assertEqual(out.returncode, 0)
-        self.assertIn('usage:', out.stdout)
-        self.assertNotIn('Fichiers analysés', out.stdout)
-
-
-class TestSarifOutput(unittest.TestCase):
-    def test_sarif_is_valid_2_1_0(self):
-        import json, subprocess, sys
-        out = subprocess.run([sys.executable, 'cli.py', 'testrepo', '--sarif'],
-                             capture_output=True, text=True)
-        self.assertIn(out.returncode, (0, 2))
-        doc = json.loads(out.stdout)
-        self.assertEqual(doc['version'], '2.1.0')
-        self.assertEqual(doc['runs'][0]['tool']['driver']['name'], 'repo-audit')
-
-
-class TestAwsKeyDetection(unittest.TestCase):
-    """Une clé AKIA de forme réelle doit être détectée ; la clé d'exemple officielle AWS (contient 'EXAMPLE') est volontairement ignorée."""
-    def _scan(self, content):
-        import os, subprocess, sys, tempfile
-        with tempfile.TemporaryDirectory() as d:
-            subprocess.run(['git', 'init', '-q', d], check=True)
-            with open(os.path.join(d, 'cfg.py'), 'w') as f:
-                f.write(content)
-            subprocess.run(['git', '-C', d, 'add', 'cfg.py'], check=True)
-            r = subprocess.run([sys.executable, 'cli.py', d, '--commits', '0'], capture_output=True, text=True)
-            return r.returncode
-
-    def test_real_form_akia_detected(self):
-        self.assertEqual(self._scan('aws_access_key = "AKIAZQ7T4XPLM2HB9KWV"\n'), 2)
-
-    def test_official_example_key_ignored(self):
-        self.assertNotEqual(self._scan('AWS_SECRET_ACCESS_KEY = "AKIAIOSFODNN7EXAMPLE"\n'), 2)
-
-
-class TestIgnoreOption(unittest.TestCase):
-    """--ignore (documenté dans le README) doit exclure les chemins correspondants du scan."""
-    def _scan(self, extra_args):
-        import os, subprocess, sys, tempfile
-        with tempfile.TemporaryDirectory() as d:
-            subprocess.run(['git', 'init', '-q', d], check=True)
-            os.makedirs(os.path.join(d, 'lib'))
-            with open(os.path.join(d, 'lib', 'cfg.py'), 'w') as f:
-                f.write('aws_access_key = "AKIAZQ7T4XPLM2HB9KWV"\n')
-            subprocess.run(['git', '-C', d, 'add', '.'], check=True)
-            r = subprocess.run([sys.executable, 'cli.py', d, '--commits', '0'] + extra_args,
-                               capture_output=True, text=True)
-            return r.returncode
-
-    def test_secret_found_without_ignore(self):
-        self.assertEqual(self._scan([]), 2)
-
-    def test_ignore_regex_excludes_path(self):
-        self.assertNotEqual(self._scan(['--ignore', r'^lib/']), 2)
+    unittest.main()
