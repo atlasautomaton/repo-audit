@@ -83,6 +83,14 @@ https://atlasautomaton.github.io/repo-audit/ : détecteur de secrets, .env → .
 ```
 Le rapport apparaît dans le résumé du job ; le job échoue si un secret est détecté.
 
+## Adopter l'outil sur un dépôt existant (baseline)
+```bash
+repo-audit . --write-baseline .repo-audit-baseline.json   # photographie les alertes actuelles (empreintes, jamais les valeurs)
+repo-audit . --baseline .repo-audit-baseline.json         # n'échoue que sur les NOUVELLES alertes
+```
+Dans la GitHub Action : `with: { baseline: '.repo-audit-baseline.json' }`.
+Les alertes de la baseline restent à traiter (rotation des secrets) : elle sert à ne pas bloquer l'équipe pendant ce temps.
+
 ## GitHub Action avec Code Scanning (SARIF)
 ```yaml
 permissions:
