@@ -43,3 +43,4 @@ Historique du paquet repo-audit, généré à partir de git log.
 - 73d0491 2026-12-04 build : Makefile (make test / make audit REPO= / make scan REPO=)
 - 1870e08 2026-12-04 build : pyproject.toml (paquet repo-audit, entrée CLI repo-audit = cli:main, sans dépendance)
 - (nouveau) Détecteurs : Stripe live, Google API, npm, OpenAI/Anthropic, SendGrid
+- 2026-12-05 CLI : --write-baseline / --baseline pour n'échouer que sur les nouvelles alertes (adoption sur un dépôt existant)

@@ -32,6 +32,21 @@ class CliTests(unittest.TestCase):
         code, _ = run('--ignore', '.')
         self.assertEqual(code, 0)
 
+
+class BaselineTests(unittest.TestCase):
+    def test_baseline_roundtrip(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            open(os.path.join(d, 'a.py'), 'w').write('t="ghp_abcdefghijklmnopqrstuvwxyz0123456789"\n')
+            cli = os.path.join(HERE, 'cli.py'); bl = os.path.join(d, 'base.json')
+            r = lambda *a: subprocess.run([sys.executable, cli, d, '--commits', '0', *a], capture_output=True, text=True)
+            self.assertEqual(r().returncode, 2)
+            self.assertEqual(r('--write-baseline', bl).returncode, 0)
+            self.assertNotIn('ghp_', open(bl).read())
+            self.assertEqual(r('--baseline', bl).returncode, 0)
+            open(os.path.join(d, 'b.py'), 'w').write('t="ghp_zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"\n')
+            self.assertEqual(r('--baseline', bl).returncode, 2)
+
 if __name__ == '__main__':
     unittest.main(verbosity=1)
 

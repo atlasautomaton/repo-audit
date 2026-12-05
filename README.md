@@ -67,6 +67,9 @@ cp integrations/pre-commit.sh .git/hooks/pre-commit && chmod +x .git/hooks/pre-c
 | `--commits N` | Nombre de commits d'historique à auditer (défaut 200 ; `0` = code seulement) |
 | `--ignore REGEX` | Chemins à ignorer, répétable |
 
+| `--write-baseline F` | Enregistre les alertes actuelles dans F (empreintes seulement, jamais les valeurs), sortie 0 |
+| `--baseline F` | Ignore les alertes déjà listées dans F : seules les nouvelles font échouer (code 2) |
+
 Exemple : `python3 cli.py . --md --ignore '^tests/' --ignore '\.lock$'`
 
 ## Outils gratuits en ligne (100 % locaux, rien n'est envoyé)
