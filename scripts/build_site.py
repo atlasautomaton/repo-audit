@@ -26,7 +26,7 @@ TOOLS = [
 ]
 
 HOW = [
-    ("CLI", "pip install repo-audit\nrepo-audit . --format md"),
+    ("CLI", "pip install git+https://github.com/atlasautomaton/repo-audit\nrepo-audit . --format md"),
     ("GitHub Action", "- uses: actions/checkout@v4\n  with: {fetch-depth: 0}\n- uses: atlasautomaton/repo-audit@v1"),
     ("pre-commit", "repos:\n- repo: https://github.com/atlasautomaton/repo-audit\n  rev: v1\n  hooks:\n  - id: repo-audit"),
 ]

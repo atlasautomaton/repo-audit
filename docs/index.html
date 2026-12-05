@@ -14,7 +14,7 @@
 <p class="lead">Free, read-only, zero dependencies. Scans your code and your full history, outputs Markdown, JSON or SARIF.</p>
 <div class="cta"><a role="button" href="scan.html">Scan in your browser</a>
 <a role="button" class="secondary" href="https://github.com/atlasautomaton/repo-audit/issues/1">Get a free audit</a></div></section>
-<h2>How it works</h2><div class="how"><article><h3>CLI</h3><pre><code>pip install repo-audit
+<h2>How it works</h2><div class="how"><article><h3>CLI</h3><pre><code>pip install git+https://github.com/atlasautomaton/repo-audit
 repo-audit . --format md</code></pre><button class="copy secondary outline" onclick="navigator.clipboard.writeText(this.previousElementSibling.innerText);this.textContent='Copied'">Copy</button></article><article><h3>GitHub Action</h3><pre><code>- uses: actions/checkout@v4
   with: {fetch-depth: 0}
 - uses: atlasautomaton/repo-audit@v1</code></pre><button class="copy secondary outline" onclick="navigator.clipboard.writeText(this.previousElementSibling.innerText);this.textContent='Copied'">Copy</button></article><article><h3>pre-commit</h3><pre><code>repos:
