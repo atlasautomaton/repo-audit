@@ -8,17 +8,40 @@ inputs:
   fail-on-secret:
     description: 'Échouer si un secret est détecté'
     default: 'true'
+  sarif:
+    description: 'Écrire repo-audit.sarif et le téléverser vers GitHub Code Scanning (nécessite permissions: security-events: write)'
+    default: 'false'
+outputs:
+  sarif-file:
+    description: 'Chemin du fichier SARIF (vide si sarif=false)'
+    value: ${{ steps.audit.outputs.sarif-file }}
 runs:
   using: composite
   steps:
     - uses: actions/setup-python@v5
       with:
         python-version: '3.12'
-    - shell: bash
+    - id: audit
+      shell: bash
       run: |
         pip install --quiet "git+https://github.com/atlasautomaton/repo-audit@main"
         set +e
         repo-audit . > repo-audit-report.md
         code=$?
         cat repo-audit-report.md >> "$GITHUB_STEP_SUMMARY"
+        if [ "${{ inputs.sarif }}" = "true" ]; then
+          repo-audit . --sarif > repo-audit.sarif
+          echo "sarif-file=repo-audit.sarif" >> "$GITHUB_OUTPUT"
+        else
+          echo "sarif-file=" >> "$GITHUB_OUTPUT"
+        fi
+        echo "$code" > "$RUNNER_TEMP/repo-audit-exit"
+    - if: inputs.sarif == 'true'
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: repo-audit.sarif
+        category: repo-audit
+    - shell: bash
+      run: |
+        code=$(cat "$RUNNER_TEMP/repo-audit-exit")
         if [ "${{ inputs.fail-on-secret }}" = "true" ]; then exit $code; fi

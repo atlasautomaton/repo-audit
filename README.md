@@ -79,3 +79,17 @@ https://atlasautomaton.github.io/repo-audit/ : détecteur de secrets, .env → .
 - uses: atlasautomaton/repo-audit@v1
 ```
 Le rapport apparaît dans le résumé du job ; le job échoue si un secret est détecté.
+
+## GitHub Action avec Code Scanning (SARIF)
+```yaml
+permissions:
+  contents: read
+  security-events: write
+steps:
+  - uses: actions/checkout@v4
+    with: { fetch-depth: 0 }
+  - uses: atlasautomaton/repo-audit@v1
+    with:
+      sarif: 'true'          # alertes dans l'onglet Security
+      fail-on-secret: 'true'
+```
