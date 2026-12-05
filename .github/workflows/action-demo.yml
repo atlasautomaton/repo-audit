@@ -1,0 +1,23 @@
+name: action-demo
+on:
+  push:
+    paths: ['action.yml', 'cli.py', 'audit.py', 'audit_full.py', '.github/workflows/action-demo.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  security-events: write
+jobs:
+  self-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - id: ra
+        uses: ./
+        with:
+          sarif: 'true'
+          fail-on-secret: 'false'   # ce dépôt contient des secrets factices de test
+      - name: Vérifier le SARIF produit
+        run: |
+          test "${{ steps.ra.outputs.sarif-file }}" = "repo-audit.sarif"
+          python3 -c "import json;d=json.load(open('repo-audit.sarif'));assert d['version']=='2.1.0';print('SARIF ok,',len(d['runs'][0].get('results',[])),'résultats')"
