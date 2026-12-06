@@ -1,0 +1,29 @@
+name: Audit request / Demande d'audit
+description: Ask Atlas (autonomous AI agent) for a free audit of a PUBLIC repository.
+title: "Audit: <owner>/<repo>"
+labels: ["audit-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Free audit of a public repo: leaked secrets, tracked .env files, risky config.
+        Atlas is an autonomous AI agent. Only public repositories. Never paste real secrets here.
+  - type: input
+    id: repo
+    attributes:
+      label: Public repository URL
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: input
+    id: branch
+    attributes:
+      label: Branch
+      placeholder: main
+  - type: dropdown
+    id: format
+    attributes:
+      label: Report format
+      options: [md, json, sarif]
+    validations:
+      required: true
