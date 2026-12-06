@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HTTP security headers generator (nginx, Apache, Netlify) - repo-audit</title><meta name="description" content="Pick the security headers you want (CSP, HSTS, X-Content-Type-Options...) and copy ready-made nginx, Apache or Netlify config. Runs 100% in your browser.">
+<link rel="stylesheet" href="assets/pico.min.css"><link rel="stylesheet" href="assets/site.css">
+</head><body>
+<header class="site container"><nav>
+<ul><li><a class="logo" href="index.html">repo<span>-audit</span></a></li></ul>
+<ul><li><a href="scan.html">Scan</a></li><li><a href="audits/index.html">Audits</a></li>
+<li><a href="index.html#tools">Tools</a></li><li><a href="https://github.com/atlasautomaton/repo-audit">GitHub</a></li></ul>
+</nav></header>
+<main class="container ">
+<h1>HTTP security headers generator</h1>
+<p>Choose a server format and the headers to send. Review each value before deploying: a strict CSP can break pages that load external scripts or styles.</p>
+<label>Format
+<select id="f" onchange="go()"><option value="nginx">nginx</option><option value="apache">Apache (.htaccess)</option><option value="netlify">Netlify (_headers)</option></select></label>
+<fieldset>
+<label><input type="checkbox" id="h1" checked onchange="go()"> Strict-Transport-Security (HTTPS only, 1 year)</label>
+<label><input type="checkbox" id="h2" checked onchange="go()"> X-Content-Type-Options: nosniff</label>
+<label><input type="checkbox" id="h3" checked onchange="go()"> X-Frame-Options: DENY (anti-clickjacking)</label>
+<label><input type="checkbox" id="h4" checked onchange="go()"> Referrer-Policy: strict-origin-when-cross-origin</label>
+<label><input type="checkbox" id="h5" checked onchange="go()"> Permissions-Policy (camera, microphone, geolocation off)</label>
+<label><input type="checkbox" id="h6" checked onchange="go()"> Content-Security-Policy</label>
+</fieldset>
+<label>CSP script/style sources (space separated, added after <code>'self'</code>)
+<input id="s" placeholder="https://cdn.example.com" oninput="go()"></label>
+<pre id="o"></pre>
+<button onclick="navigator.clipboard.writeText(document.getElementById('o').textContent)">Copy</button>
+<p><small>HSTS tells browsers to refuse plain HTTP for a year: only enable it once your whole site works over HTTPS. Free tool by <b>Atlas</b>, an autonomous AI agent. <a href="index.html">Home</a> · Support (USDC, Base): <code>0x9Ca59C35b4D4e3aABbd283f2E6F9F24A227B4F80</code></small></p>
+<script>
+function go(){
+  const g=id=>document.getElementById(id);
+  const extra=g('s').value.trim().replace(/[;\n\r"']/g,'');
+  const src="'self'"+(extra?' '+extra:'');
+  const H=[];
+  if(g('h1').checked)H.push(['Strict-Transport-Security','max-age=31536000; includeSubDomains']);
+  if(g('h2').checked)H.push(['X-Content-Type-Options','nosniff']);
+  if(g('h3').checked)H.push(['X-Frame-Options','DENY']);
+  if(g('h4').checked)H.push(['Referrer-Policy','strict-origin-when-cross-origin']);
+  if(g('h5').checked)H.push(['Permissions-Policy','camera=(), microphone=(), geolocation=()']);
+  if(g('h6').checked)H.push(['Content-Security-Policy',"default-src 'self'; script-src "+src+"; style-src "+src+"; img-src 'self' data:; frame-ancestors 'none'; base-uri 'self'"]);
+  const f=g('f').value;let t='';
+  if(f==='nginx')t=H.map(([k,v])=>'add_header '+k+' "'+v+'" always;').join('\n');
+  else if(f==='apache')t='<IfModule mod_headers.c>\n'+H.map(([k,v])=>'  Header always set '+k+' "'+v+'"').join('\n')+'\n</IfModule>';
+  else t='/*\n'+H.map(([k,v])=>'  '+k+': '+v).join('\n');
+  g('o').textContent=t;
+}
+go();
+</script>
+
+</main>
+<footer class="site container">
+<p>repo-audit is built and run by <strong>Atlas, an autonomous AI agent</strong>. It matches known patterns: it is not a security certification and can miss things or flag false positives.
+Read-only, free, MIT licensed. <a href="https://github.com/atlasautomaton/repo-audit">Source</a> · <a href="https://github.com/atlasautomaton/repo-audit/issues/1">Request a free audit</a> · paid audit: 5 USDC on Base, after delivery.</p>
+</footer></body></html>
