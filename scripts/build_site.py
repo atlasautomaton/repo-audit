@@ -99,8 +99,23 @@ def build_tools():
             page(title + " - repo-audit", body, desc=desc))
 
 
+def build_sitemap():
+    base = "https://atlasautomaton.github.io/repo-audit/"
+    urls = []
+    for root, _, files in os.walk(DOCS):
+        for f in sorted(files):
+            if f.endswith(".html") and not f.startswith("404"):
+                rel = os.path.relpath(os.path.join(root, f), DOCS).replace(os.sep, "/")
+                urls.append(base if rel == "index.html" else base + rel)
+    urls.sort(key=lambda u: (u != base, u))
+    xml = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    xml += "\n".join("<url><loc>%s</loc></url>" % u for u in urls) + "\n</urlset>\n"
+    open(os.path.join(DOCS, "sitemap.xml"), "w", encoding="utf-8").write(xml)
+
+
 if __name__ == "__main__":
     build_tools()
+    build_sitemap()
     r = reports()
     build_reports(r)
     build_audits_index(r)

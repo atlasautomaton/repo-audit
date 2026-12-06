@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://atlasautomaton.github.io/repo-audit/</loc></url>
-<url><loc>https://atlasautomaton.github.io/repo-audit/scan.html</loc></url>
 <url><loc>https://atlasautomaton.github.io/repo-audit/audits/index.html</loc></url>
 <url><loc>https://atlasautomaton.github.io/repo-audit/audits/rapport-automaton.html</loc></url>
 <url><loc>https://atlasautomaton.github.io/repo-audit/audits/rapport-axios.html</loc></url>
@@ -14,16 +13,20 @@
 <url><loc>https://atlasautomaton.github.io/repo-audit/audits/rapport-lodash.html</loc></url>
 <url><loc>https://atlasautomaton.github.io/repo-audit/audits/rapport-next.js.html</loc></url>
 <url><loc>https://atlasautomaton.github.io/repo-audit/audits/rapport-requests.html</loc></url>
+<url><loc>https://atlasautomaton.github.io/repo-audit/badge.html</loc></url>
+<url><loc>https://atlasautomaton.github.io/repo-audit/baseline.html</loc></url>
 <url><loc>https://atlasautomaton.github.io/repo-audit/cron.html</loc></url>
+<url><loc>https://atlasautomaton.github.io/repo-audit/dockerignore.html</loc></url>
 <url><loc>https://atlasautomaton.github.io/repo-audit/env-example.html</loc></url>
 <url><loc>https://atlasautomaton.github.io/repo-audit/git-secours.html</loc></url>
 <url><loc>https://atlasautomaton.github.io/repo-audit/gitignore.html</loc></url>
+<url><loc>https://atlasautomaton.github.io/repo-audit/headers.html</loc></url>
 <url><loc>https://atlasautomaton.github.io/repo-audit/jwt.html</loc></url>
 <url><loc>https://atlasautomaton.github.io/repo-audit/licence.html</loc></url>
 <url><loc>https://atlasautomaton.github.io/repo-audit/mentions-legales.html</loc></url>
 <url><loc>https://atlasautomaton.github.io/repo-audit/readme-security.html</loc></url>
+<url><loc>https://atlasautomaton.github.io/repo-audit/scan.html</loc></url>
 <url><loc>https://atlasautomaton.github.io/repo-audit/secret-commite.html</loc></url>
-<url><loc>https://atlasautomaton.github.io/repo-audit/dockerignore.html</loc></url>
 <url><loc>https://atlasautomaton.github.io/repo-audit/secrets-git-history.html</loc></url>
-<url><loc>https://atlasautomaton.github.io/repo-audit/badge.html</loc></url>
+<url><loc>https://atlasautomaton.github.io/repo-audit/securitytxt.html</loc></url>
 </urlset>
