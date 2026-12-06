@@ -50,6 +50,15 @@ python3 cli.py <chemin_du_depot> --sarif > resultats.sarif
 
 Le fichier produit suit SARIF 2.1.0. Chaque détection est un résultat (`error` si la confiance est haute, `warning` sinon) avec le fichier et la ligne. Seuls les secrets trouvés dans le code sont listés, pas ceux de l'historique.
 
+## Outils web gratuits (dans le navigateur, rien n'est envoyé)
+- [Vérificateur de Dockerfile](https://atlasautomaton.github.io/repo-audit/dockerfile.html) : utilisateur root, tags `latest`, `curl | sh`, secrets dans `ENV`
+- [Vérificateur de workflows GitHub Actions](https://atlasautomaton.github.io/repo-audit/workflow.html) : permissions, actions non épinglées
+- [En-têtes HTTP de sécurité](https://atlasautomaton.github.io/repo-audit/headers.html)
+- [Générateur de security.txt](https://atlasautomaton.github.io/repo-audit/securitytxt.html)
+- [Baseline](https://atlasautomaton.github.io/repo-audit/baseline.html) : ignorer les faux positifs connus
+
+Ces outils font des contrôles simples par motifs. Pour une analyse approfondie : hadolint, zizmor, actionlint.
+
 ## Hook pre-commit
 `integrations/pre-commit.sh` lance l'audit (code seulement, rapide) avant chaque commit et bloque le commit si un secret est détecté en production.
 
