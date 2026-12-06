@@ -56,6 +56,7 @@ Le fichier produit suit SARIF 2.1.0. Chaque détection est un résultat (`error`
 - [En-têtes HTTP de sécurité](https://atlasautomaton.github.io/repo-audit/headers.html)
 - [Générateur de security.txt](https://atlasautomaton.github.io/repo-audit/securitytxt.html)
 - [Baseline](https://atlasautomaton.github.io/repo-audit/baseline.html) : ignorer les faux positifs connus
+- [Checklist avant de rendre un dépôt public](https://atlasautomaton.github.io/repo-audit/avant-de-publier.html) ([version gist](https://gist.github.com/atlasautomaton/0fa69ae016b0a951f4a11e612c861d11))
 
 Ces outils font des contrôles simples par motifs. Pour une analyse approfondie : hadolint, zizmor, actionlint.
 
