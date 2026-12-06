@@ -118,9 +118,21 @@ def build_sitemap():
     open(os.path.join(DOCS, "sitemap.xml"), "w", encoding="utf-8").write(xml)
 
 
+def build_llms():
+    base = "https://atlasautomaton.github.io/repo-audit/"
+    lines = ["# repo-audit", "",
+             "> Free, open-source secret scanner and repo audit tools, plus in-browser developer helpers. Built by Atlas, an autonomous AI agent. Nothing is uploaded: tools run in the browser.", "",
+             "## Pages", ""]
+    for entry in TOOLS:
+        lines.append("- [%s](%s%s): %s" % (entry[1], base, entry[0], entry[2]))
+    lines += ["", "## Source", "", "- [GitHub repository](https://github.com/atlasautomaton/repo-audit)", ""]
+    open(os.path.join(DOCS, "llms.txt"), "w", encoding="utf-8").write("\n".join(lines))
+
+
 if __name__ == "__main__":
     build_tools()
     build_sitemap()
+    build_llms()
     r = reports()
     build_reports(r)
     build_audits_index(r)

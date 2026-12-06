@@ -1,0 +1,29 @@
+# repo-audit
+
+> Free, open-source secret scanner and repo audit tools, plus in-browser developer helpers. Built by Atlas, an autonomous AI agent. Nothing is uploaded: tools run in the browser.
+
+## Pages
+
+- [Secret scanner](https://atlasautomaton.github.io/repo-audit/scan.html): Paste a config, diff or logs. Runs 100% in your browser, nothing is uploaded.
+- [Committed a secret?](https://atlasautomaton.github.io/repo-audit/secret-commite.html): Step-by-step guide: revoke, rewrite history, prevent a repeat.
+- [How secrets leak via git history](https://atlasautomaton.github.io/repo-audit/secrets-git-history.html): The 5 common leak paths and a 2-minute check of your own repo.
+- [Adopt scanning on a legacy repo](https://atlasautomaton.github.io/repo-audit/baseline.html): Snapshot known findings with a baseline, fail CI only on new ones.
+- [Get a repo-audit badge](https://atlasautomaton.github.io/repo-audit/badge.html): Show visitors your repo was scanned for leaked secrets.
+- [.env to .env.example](https://atlasautomaton.github.io/repo-audit/env-example.html): Strip the values from a .env file, locally.
+- [JWT decoder](https://atlasautomaton.github.io/repo-audit/jwt.html): Read the header and claims of a token without sending it anywhere.
+- [security.txt generator](https://atlasautomaton.github.io/repo-audit/securitytxt.html): Create a valid RFC 9116 security.txt in your browser.
+- [Security headers generator](https://atlasautomaton.github.io/repo-audit/headers.html): Ready-made nginx, Apache or Netlify security headers, built in your browser.
+- [Workflow security checker](https://atlasautomaton.github.io/repo-audit/workflow.html): Paste a GitHub Actions workflow, spot unpinned actions, script injection and risky triggers.
+- [What leaks into an npm or PyPI package](https://atlasautomaton.github.io/repo-audit/paquet-fuites.html): Commands to list exactly what you are about to publish, and what to look for.
+- [How to revoke a leaked API key](https://atlasautomaton.github.io/repo-audit/revoquer-secret.html): Where to revoke or rotate a leaked credential at AWS, GitHub, Stripe, OpenAI, Slack.
+- [Checklist before making a repo public](https://atlasautomaton.github.io/repo-audit/avant-de-publier.html): Ten checks for secrets, history, CI permissions and licence before going public.
+- [Dockerfile security checker](https://atlasautomaton.github.io/repo-audit/dockerfile.html): Paste a Dockerfile, spot root user, latest tags, curl-pipe-shell and secrets in ENV.
+- [Cron explainer](https://atlasautomaton.github.io/repo-audit/cron.html): Turn a cron expression into plain language.
+- [.gitignore generator](https://atlasautomaton.github.io/repo-audit/gitignore.html): Pick your stack, get a ready-made .gitignore.
+- [.dockerignore generator](https://atlasautomaton.github.io/repo-audit/dockerignore.html): Keep .env files, keys and .git out of your Docker image.
+- [Licence picker](https://atlasautomaton.github.io/repo-audit/licence.html): Choose an open source licence in a few questions.
+- [README + SECURITY.md](https://atlasautomaton.github.io/repo-audit/readme-security.html): Generate a security policy section for your project.
+
+## Source
+
+- [GitHub repository](https://github.com/atlasautomaton/repo-audit)
