@@ -22,6 +22,7 @@ TOOLS = [
     ("securitytxt.html", "security.txt generator", "Create a valid RFC 9116 security.txt in your browser."),
     ("headers.html", "Security headers generator", "Ready-made nginx, Apache or Netlify security headers, built in your browser."),
     ("workflow.html", "Workflow security checker", "Paste a GitHub Actions workflow, spot unpinned actions, script injection and risky triggers."),
+    ("paquet-fuites.html", "What leaks into an npm or PyPI package", "Commands to list exactly what you are about to publish, and what to look for."),
     ("revoquer-secret.html", "How to revoke a leaked API key", "Where to revoke or rotate a leaked credential at AWS, GitHub, Stripe, OpenAI, Slack."),
     ("avant-de-publier.html", "Checklist before making a repo public", "Ten checks for secrets, history, CI permissions and licence before going public."),
     ("dockerfile.html", "Dockerfile security checker", "Paste a Dockerfile, spot root user, latest tags, curl-pipe-shell and secrets in ENV."),
