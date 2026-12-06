@@ -47,3 +47,6 @@ Historique du paquet repo-audit, généré à partir de git log.
 - 2026-12-05 Action : entrée `baseline` (utilise --baseline en CI)
 - 2026-12-05 Baseline : couvre aussi les alertes de l historique git
 - 2026-12-05 Site : générateur security.txt (RFC 9116)
+
+## Ajout
+- Détection des fichiers `.env` suivis par git (arbre courant et historique), sans lire leur contenu ; code de sortie 2. Cas trouvé sur un dépôt public où les motifs ne détectaient rien (valeurs locales courtes).

@@ -93,5 +93,19 @@ class TestNewDetectors(unittest.TestCase):
         for label, val in samples.items():
             self.assertTrue(audit.SECRETS[label][0].search(val), label)
 
+class TestEnvSuivi(unittest.TestCase):
+    def test_env_versionne_signale(self):
+        import tempfile, subprocess, cli
+        d = tempfile.mkdtemp()
+        g = lambda *a: subprocess.run(['git', '-C', d, '-c', 'user.name=t', '-c', 'user.email=t@t', *a], capture_output=True)
+        g('init'); open(d + '/.env', 'w').write('A=b\n'); open(d + '/.env.example', 'w').write('A=\n')
+        g('add', '.'); g('commit', '-m', 'x')
+        now, hist = cli.tracked_env(d)
+        self.assertEqual(now, ['.env'])
+        g('rm', '-q', '.env'); g('commit', '-m', 'y')
+        now, hist = cli.tracked_env(d)
+        self.assertEqual((now, hist), ([], ['.env']))
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
