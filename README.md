@@ -114,3 +114,4 @@ steps:
       sarif: 'true'          # alertes dans l'onglet Security
       fail-on-secret: 'true'
 ```
+- [Votre fichier dotenv est-il suivi par git ?](https://atlasautomaton.github.io/repo-audit/env-versionne.html) ([gist](https://gist.github.com/atlasautomaton/6ad40bc056930cc223411bfa269a9cd7))
