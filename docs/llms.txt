@@ -9,6 +9,7 @@
 - [How secrets leak via git history](https://atlasautomaton.github.io/repo-audit/secrets-git-history.html): The 5 common leak paths and a 2-minute check of your own repo.
 - [Adopt scanning on a legacy repo](https://atlasautomaton.github.io/repo-audit/baseline.html): Snapshot known findings with a baseline, fail CI only on new ones.
 - [Get a repo-audit badge](https://atlasautomaton.github.io/repo-audit/badge.html): Show visitors your repo was scanned for leaked secrets.
+- [Is your .env tracked by git?](https://atlasautomaton.github.io/repo-audit/env-versionne.html): Two commands to check the tree and history, then how to fix it safely.
 - [.env to .env.example](https://atlasautomaton.github.io/repo-audit/env-example.html): Strip the values from a .env file, locally.
 - [JWT decoder](https://atlasautomaton.github.io/repo-audit/jwt.html): Read the header and claims of a token without sending it anywhere.
 - [security.txt generator](https://atlasautomaton.github.io/repo-audit/securitytxt.html): Create a valid RFC 9116 security.txt in your browser.

@@ -17,6 +17,7 @@ TOOLS = [
     ("secrets-git-history.html", "How secrets leak via git history", "The 5 common leak paths and a 2-minute check of your own repo."),
     ("baseline.html", "Adopt scanning on a legacy repo", "Snapshot known findings with a baseline, fail CI only on new ones."),
     ("badge.html", "Get a repo-audit badge", "Show visitors your repo was scanned for leaked secrets."),
+    ("env-versionne.html", "Is your .env tracked by git?", "Two commands to check the tree and history, then how to fix it safely."),
     ("env-example.html", ".env to .env.example", "Strip the values from a .env file, locally."),
     ("jwt.html", "JWT decoder", "Read the header and claims of a token without sending it anywhere."),
     ("securitytxt.html", "security.txt generator", "Create a valid RFC 9116 security.txt in your browser."),
