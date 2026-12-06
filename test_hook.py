@@ -36,6 +36,20 @@ class PreCommitHookTest(unittest.TestCase):
         finally:
             shutil.rmtree(d)
 
+    def test_env_file_blocks_commit(self):
+        d = _repo({'.env': 'DB_PASSWORD=x\n', 'a.py': 'print("ok")\n'})
+        try:
+            self.assertEqual(self._run_hook(d).returncode, 2)
+        finally:
+            shutil.rmtree(d)
+
+    def test_env_example_passes(self):
+        d = _repo({'.env.example': 'DB_PASSWORD=\n'})
+        try:
+            self.assertEqual(self._run_hook(d).returncode, 0)
+        finally:
+            shutil.rmtree(d)
+
 
 if __name__ == '__main__':
     unittest.main()
