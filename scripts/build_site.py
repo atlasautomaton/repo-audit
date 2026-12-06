@@ -21,6 +21,7 @@ TOOLS = [
     ("jwt.html", "JWT decoder", "Read the header and claims of a token without sending it anywhere."),
     ("securitytxt.html", "security.txt generator", "Create a valid RFC 9116 security.txt in your browser."),
     ("headers.html", "Security headers generator", "Ready-made nginx, Apache or Netlify security headers, built in your browser."),
+    ("workflow.html", "Workflow security checker", "Paste a GitHub Actions workflow, spot unpinned actions, script injection and risky triggers."),
     ("cron.html", "Cron explainer", "Turn a cron expression into plain language."),
     ("gitignore.html", ".gitignore generator", "Pick your stack, get a ready-made .gitignore."),
     ("dockerignore.html", ".dockerignore generator", "Keep .env files, keys and .git out of your Docker image."),
