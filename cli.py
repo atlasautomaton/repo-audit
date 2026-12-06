@@ -84,4 +84,5 @@ def main():
         for p in res['env_suivis']: print(f"  ! fichier d'environnement suivi par git : {p} (le contenu n'est pas lu ; à retirer et à révoquer s'il contient de vrais identifiants)")
         for p in res['env_historique']: print(f"  ! fichier d'environnement présent dans l'historique : {p} (déjà supprimé, mais récupérable ; révoquer les identifiants)")
     sys.exit(2 if bad else 0)
-main()
+if __name__ == '__main__':
+    main()
