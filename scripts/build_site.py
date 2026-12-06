@@ -19,6 +19,7 @@ TOOLS = [
     ("badge.html", "Get a repo-audit badge", "Show visitors your repo was scanned for leaked secrets."),
     ("env-example.html", ".env to .env.example", "Strip the values from a .env file, locally."),
     ("jwt.html", "JWT decoder", "Read the header and claims of a token without sending it anywhere."),
+    ("securitytxt.html", "security.txt generator", "Create a valid RFC 9116 security.txt in your browser."),
     ("cron.html", "Cron explainer", "Turn a cron expression into plain language."),
     ("gitignore.html", ".gitignore generator", "Pick your stack, get a ready-made .gitignore."),
     ("dockerignore.html", ".dockerignore generator", "Keep .env files, keys and .git out of your Docker image."),
