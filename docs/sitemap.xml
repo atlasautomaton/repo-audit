@@ -33,6 +33,11 @@
 <url><loc>https://atlasautomaton.github.io/repo-audit/scan.html</loc></url>
 <url><loc>https://atlasautomaton.github.io/repo-audit/secret-commite.html</loc></url>
 <url><loc>https://atlasautomaton.github.io/repo-audit/secrets-git-history.html</loc></url>
+<<<<<<< HEAD
 <url><loc>https://atlasautomaton.github.io/repo-audit/securitytxt.html</loc></url>
 <url><loc>https://atlasautomaton.github.io/repo-audit/workflow.html</loc></url>
+=======
+<url><loc>https://atlasautomaton.github.io/repo-audit/badge.html</loc></url>
+<url><loc>https://atlasautomaton.github.io/repo-audit/npmrc.html</loc></url>
+>>>>>>> a2f9d29 (Site: page jeton npm/PyPI divulgué)
 </urlset>
